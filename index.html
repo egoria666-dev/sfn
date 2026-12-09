@@ -38,7 +38,8 @@
     .btn-red { background: linear-gradient(180deg, #dd3333 0%, #991111 100%); border-color: #660000; }
     .box-panel { background: #f4f6f9; border: 1px solid #99aabb; padding: 6px; margin-bottom: 6px; }
     .box-panel label { display: block; font-weight: bold; font-size: 11px; margin-bottom: 2px; }
-    .box-panel input, .box-panel select { width: 100%; padding: 4px; margin-bottom: 5px; border: 1px solid #7a8fa6; font-size: 12px; }
+    .box-panel input[type="text"], .box-panel input[type="email"], .box-panel input[type="password"], .box-panel select { width: 100%; padding: 4px; margin-bottom: 5px; border: 1px solid #7a8fa6; font-size: 12px; }
+    .guard-box { background: #eef6ff; border: 1px solid #3385e6; padding: 6px; margin-bottom: 6px; border-radius: 4px; }
     .hint-box { background: #fff8dc; border: 1px solid #e0c060; padding: 4px 6px; font-size: 10.5px; color: #554400; margin-bottom: 6px; border-radius: 3px; }
     .chat-box { background: #ffffff; border: 1px solid #99aabb; max-height: 220px; overflow-y: auto; padding: 5px; }
     .chat-line { border-bottom: 1px dashed #ccc; padding: 3px 0; word-wrap: break-word; }
@@ -199,14 +200,27 @@
     </div>
 
     <div id="auth-login-box" class="box-panel">
-      <div class="hint-box">
-        💡 <b>Подсказка:</b> Регистр букв в пароле учитывается! Пароли <b>password123</b> и <b>PASSword123</b> — это разные пароли.
+      <div id="login-step-1">
+        <div class="hint-box">
+          💡 <b>Подсказка:</b> Регистр букв в пароле учитывается! Пароли <b>password123</b> и <b>PASSword123</b> — это разные пароли.
+        </div>
+        <label>Логин (Ник):</label>
+        <input type="text" id="login-nick" placeholder="Введи свой ник" />
+        <label>Пароль:</label>
+        <input type="password" id="login-pass" placeholder="Введи пароль" onkeydown="if(event.key==='Enter') doLogin()" />
+        <button id="btn-do-login" class="btn-s btn-blue" style="width:100%;padding:6px;" onclick="doLogin()">Войти в Samsung Fun Club</button>
       </div>
-      <label>Логин (Ник):</label>
-      <input type="text" id="login-nick" placeholder="Введи свой ник" />
-      <label>Пароль:</label>
-      <input type="password" id="login-pass" placeholder="Введи пароль" onkeydown="if(event.key==='Enter') doLogin()" />
-      <button id="btn-do-login" class="btn-s btn-blue" style="width:100%;padding:6px;" onclick="doLogin()">Войти в Samsung Fun Club</button>
+
+      <!-- Второй шаг входа: проверка Fun Guard -->
+      <div id="login-guard-step" class="guard-box hidden">
+        <div style="font-weight:bold;color:#0c4da2;margin-bottom:4px;">🛡️ Защита аккаунта Fun Guard</div>
+        <div style="font-size:11px;margin-bottom:4px;">Секретный вопрос: <b id="login-guard-q"></b></div>
+        <label>Ваш секретный ответ:</label>
+        <input type="text" id="login-guard-a" placeholder="Введите ответ" onkeydown="if(event.key==='Enter') verifyFunGuardLogin()" />
+        <button class="btn-s btn-green" style="width:100%;padding:6px;margin-bottom:4px;" onclick="verifyFunGuardLogin()">Подтвердить вход</button>
+        <button class="btn-s btn-orange" style="width:100%;" onclick="cancelFunGuardLogin()">Назад</button>
+      </div>
+
       <div id="login-status" style="margin-top:5px;font-weight:bold;color:#cc0000;"></div>
     </div>
 
@@ -217,6 +231,21 @@
       <input type="email" id="reg-email" placeholder="example@mail.ru" />
       <label>Придумай Пароль (мин. 8 символов, только латиница/цифры):</label>
       <input type="password" id="reg-pass" placeholder="Например: MyPass2026" />
+
+      <!-- Настройка Fun Guard при регистрации -->
+      <div class="guard-box">
+        <label style="cursor:pointer;display:flex;align-items:center;gap:6px;margin:0;">
+          <input type="checkbox" id="reg-guard-chk" onchange="toggleRegGuard()" />
+          <span>🛡️ Поставить защиту Fun Guard</span>
+        </label>
+        <div id="reg-guard-fields" class="hidden" style="margin-top:6px;">
+          <label>Секретный вопрос:</label>
+          <input type="text" id="reg-guard-q" maxlength="80" placeholder="Например: Мой первый телефон?" />
+          <label>Секретный ответ (один):</label>
+          <input type="text" id="reg-guard-a" maxlength="40" placeholder="Например: E2222" />
+        </div>
+      </div>
+
       <button id="btn-do-reg" class="btn-s btn-green" style="width:100%;padding:6px;" onclick="doRegister()">Зарегистрироваться</button>
       <div id="reg-status" style="margin-top:5px;font-weight:bold;color:#cc0000;"></div>
     </div>
@@ -226,7 +255,18 @@
     <div class="box-panel">
       <div style="font-weight:bold;color:#0c4da2;margin-bottom:6px;font-size:13px;">⚙️ Параметры аккаунта Fun Club</div>
       <div style="margin-bottom:4px;">Ник (Логин): <b id="acc-nick-val"></b></div>
-      <div style="margin-bottom:8px;">Почта: <b id="acc-email-val"></b></div>
+      <div style="margin-bottom:4px;">Почта: <b id="acc-email-val"></b></div>
+      <div style="margin-bottom:8px;">Защита Fun Guard: <b id="acc-guard-state"></b></div>
+
+      <div class="guard-box">
+        <div style="font-weight:bold;color:#0c4da2;margin-bottom:4px;">🛡️ Настройка Fun Guard</div>
+        <label>Секретный вопрос:</label>
+        <input type="text" id="acc-guard-q" maxlength="80" placeholder="Например: Любимая игра?" />
+        <label>Секретный ответ:</label>
+        <input type="text" id="acc-guard-a" maxlength="40" placeholder="Ответ" />
+        <button class="btn-s btn-green" style="width:100%;margin-bottom:4px;" onclick="saveAccountGuard(true)">Включить / Обновить Fun Guard</button>
+        <button class="btn-s btn-orange" style="width:100%;" onclick="saveAccountGuard(false)">Отключить Fun Guard</button>
+      </div>
 
       <label>Сменить пароль (мин. 8 латинских символов):</label>
       <input type="password" id="acc-new-pass" placeholder="Новый пароль" />
