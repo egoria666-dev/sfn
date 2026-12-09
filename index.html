@@ -1,290 +1,306 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samsung Fun Club</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTQsMTYgTDIwLDE2IEwyMCwyMyBMMTEsMjMgTDExLDI5IEwxOCwyOSBMMTgsMzUgTDExLDM1IEwxMSw0OCBMNCw0OCBaIiBmaWxsPSIjZjU4MjIwIi8+PGNpcmNsZSBjeD0iNyIgY3k9IjExIiByPSIzIiBmaWxsPSIjZjU4MjIwIi8+PHBhdGggZD0iTTIzLDIwIEwyOSwyMCBMMjksMzYgQzI5LDQwIDMxLDQyIDMzLDQyIEMzNSw0MiAzNyw0MCAzNywzNiBMMzcsMjAgTDM5LDIwIEw0MywyMCBMNDMsMzcgQzQzLDQ1IDM4LDQ5IDMzLDQ5IEMyOCw0OSAyMyw0NSAyMywzNyBaIiBmaWxsPSIjYjQzZThmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNiIgcj0iMi41IiBmaWxsPSIjYjQzZThmIi8+PHBhdGggZD0iTTQ2LDIwIEw1MSwyMCBMNTcsMzMgTDU3LDIwIEw2MiwyMCBMNjIsNDggTDU3LDQ4IEw1MSwzNSBMNTEsNDggTDQ2LDQ4IFoiIGZpbGw9IiMwMDg5Y2YiLz48L3N2Zz4=" />
-  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTQsMTYgTDIwLDE2IEwyMCwyMyBMMTEsMjMgTDExLDI5IEwxOCwyOSBMMTgsMzUgTDExLDM1IEwxMSw0OCBMNCw0OCBaIiBmaWxsPSIjZjU4MjIwIi8+PGNpcmNsZSBjeD0iNyIgY3k9IjExIiByPSIzIiBmaWxsPSIjZjU4MjIwIi8+PHBhdGggZD0iTTIzLDIwIEwyOSwyMCBMMjksMzYgQzI5LDQwIDMxLDQyIDMzLDQyIEMzNSw0MiAzNyw0MCAzNywzNiBMMzcsMjAgTDM5LDIwIEw0MywyMCBMNDMsMzcgQzQzLDQ1IDM4LDQ5IDMzLDQ5IEMyOCw0OSAyMyw0NSAyMywzNyBaIiBmaWxsPSIjYjQzZThmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNiIgcj0iMi41IiBmaWxsPSIjYjQzZThmIi8+PHBhdGggZD0iTTQ2LDIwIEw1MSwyMCBMNTcsMzMgTDU3LDIwIEw2MiwyMCBMNjIsNDggTDU3LDQ4IEw1MSwzNSBMNTEsNDggTDQ2LDQ4IFoiIGZpbGw9IiMwMDg5Y2YiLz48L3N2Zz4=" />
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 8px; background: #1b2838; font-family: Tahoma, Arial, sans-serif; font-size: 12px; color: #111111; display: flex; justify-content: center; }
-    .phone-screen { width: 100%; max-width: 340px; background: #e4e4e4; border: 3px solid #3a4a5e; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
-    .logo-banner { background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%); text-align: center; padding: 6px 4px 2px 4px; border-bottom: 2px solid #0c4da2; }
-    .logo-svg { width: 195px; height: auto; display: inline-block; }
-    .top-bar { background: linear-gradient(180deg, #b8c4d0 0%, #8a99ad 100%); border-bottom: 1px solid #5c6b7e; padding: 4px 8px; display: flex; align-items: center; justify-content: space-between; }
-    .header-title { font-size: 13px; font-weight: bold; color: #111111; text-shadow: 0 1px 0 #ffffff; }
-    .sys-icons { background: #d6dce2; border-bottom: 1px solid #aeb8c4; padding: 2px 8px; font-size: 11px; color: #222; display: flex; justify-content: space-between; align-items: center; }
-    .main-tabs { display: flex; background: #6c7c90; border-bottom: 2px solid #0c4da2; flex-wrap: wrap; }
-    .main-tabs button { flex: 1; border: none; border-right: 1px solid #8a99ad; background: linear-gradient(180deg, #8898ac 0%, #5c6c80 100%); color: #ffffff; font-weight: bold; font-size: 10.5px; padding: 6px 2px; cursor: pointer; }
-    .main-tabs button:last-child { border-right: none; }
-    .main-tabs button.active { background: linear-gradient(180deg, #2b7de9 0%, #0c4da2 100%); color: #ffff66; }
-    .badge-notif { background: #ee2200; color: #fff; border-radius: 8px; padding: 0 4px; font-size: 9px; margin-left: 2px; }
-    .bookmark-list { background: #e8e8e8; }
-    .bm-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-bottom: 1px solid #cccccc; cursor: pointer; background: #ececec; color: #111111; font-size: 13px; }
-    .bm-row:hover, .bm-row.selected { background: linear-gradient(180deg, #3385e6 0%, #1056b8 100%); color: #ffffff; }
-    .bm-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .bm-count { margin-left: auto; font-size: 11px; opacity: 0.85; }
-    .section-area { padding: 6px; background: #e4e4e4; min-height: 230px; }
-    .back-strip { background: #cfd8e3; border: 1px solid #9aa8b8; padding: 4px 6px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #0c4da2; cursor: pointer; }
-    .file-card { background: #ffffff; border: 1px solid #99aabb; padding: 6px; margin-bottom: 5px; }
-    .file-title { font-weight: bold; color: #0c4da2; font-size: 12px; }
-    .file-desc { font-size: 11px; color: #333; margin: 2px 0; }
-    .file-meta { font-size: 10px; color: #666; margin-bottom: 4px; }
-    .btn-s { display: inline-block; padding: 4px 8px; font-size: 11px; font-weight: bold; color: #fff; border: 1px solid #083575; border-radius: 3px; cursor: pointer; margin-right: 4px; }
-    .btn-blue { background: linear-gradient(180deg, #2b7de9 0%, #0c4da2 100%); }
-    .btn-green { background: linear-gradient(180deg, #28a745 0%, #196f2d 100%); border-color: #125220; }
-    .btn-orange { background: linear-gradient(180deg, #ff9922 0%, #dd6600 100%); border-color: #994400; }
-    .btn-red { background: linear-gradient(180deg, #dd3333 0%, #991111 100%); border-color: #660000; }
-    .box-panel { background: #f4f6f9; border: 1px solid #99aabb; padding: 6px; margin-bottom: 6px; }
-    .box-panel label { display: block; font-weight: bold; font-size: 11px; margin-bottom: 2px; }
-    .box-panel input[type="text"], .box-panel input[type="email"], .box-panel input[type="password"], .box-panel select { width: 100%; padding: 4px; margin-bottom: 5px; border: 1px solid #7a8fa6; font-size: 12px; }
-    .guard-box { background: #eef6ff; border: 1px solid #3385e6; padding: 6px; margin-bottom: 6px; border-radius: 4px; }
-    .hint-box { background: #fff8dc; border: 1px solid #e0c060; padding: 4px 6px; font-size: 10.5px; color: #554400; margin-bottom: 6px; border-radius: 3px; }
-    .chat-box { background: #ffffff; border: 1px solid #99aabb; max-height: 220px; overflow-y: auto; padding: 5px; }
-    .chat-line { border-bottom: 1px dashed #ccc; padding: 3px 0; word-wrap: break-word; }
-    .chat-nick { font-weight: bold; color: #0c4da2; cursor: pointer; text-decoration: underline; }
-    .chat-time { font-size: 10px; color: #777; }
-    .softkeys { background: linear-gradient(180deg, #b8c4d0 0%, #7d8d9e 100%); border-top: 1px solid #5c6b7e; display: flex; color: #111111; font-weight: bold; font-size: 12px; }
-    .softkeys div { flex: 1; text-align: center; padding: 5px 2px; border-right: 1px solid #5c6b7e; cursor: pointer; text-shadow: 0 1px 0 #dce4ec; }
-    .softkeys div:last-child { border-right: none; }
-    .hidden { display: none !important; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsung Fun Club</title>
+<style>
+  * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+  body {
+    margin: 0; padding: 10px;
+    background: #d0dcf0; color: #111;
+    display: flex; justify-content: center;
+  }
+  .phone-shell {
+    width: 100%; max-width: 440px;
+    background: #fff; border: 2px solid #0c4da2;
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .top-brand {
+    background: linear-gradient(180deg, #1b6cd6 0%, #0c4da2 100%);
+    color: #fff; padding: 7px 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: bold; font-size: 13px;
+  }
+  .f-logo {
+    background: #ffcc00; color: #0c4da2;
+    padding: 1px 6px; border-radius: 3px; font-weight: 900; margin-right: 5px;
+  }
+  .status-bar {
+    background: #eef4fc; border-bottom: 1px solid #9ab8e4;
+    padding: 4px 8px; font-size: 11px; color: #0c4da2;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .screen-hdr {
+    background: #0c4da2; color: #fff;
+    padding: 5px 8px; font-weight: bold; font-size: 12px;
+    display: flex; justify-content: space-between;
+  }
+  .main-tabs {
+    display: flex; flex-wrap: wrap; background: #dbe8fa;
+    border-bottom: 2px solid #0c4da2; padding: 3px; gap: 3px;
+  }
+  .m-tab {
+    flex: 1 1 auto; padding: 5px 6px; font-size: 11px; font-weight: bold;
+    border: 1px solid #8aa8d6; border-radius: 4px;
+    background: #fff; color: #0c4da2; cursor: pointer; text-align: center;
+  }
+  .m-tab.active { background: #0c4da2; color: #fff; }
+  .screen-body { padding: 8px; min-height: 280px; }
+  .hidden { display: none !important; }
+  .box-panel {
+    background: #f4f8ff; border: 1px solid #9ab8e4;
+    border-radius: 5px; padding: 7px; margin-bottom: 6px; font-size: 12px;
+  }
+  .bm-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 8px; margin-bottom: 5px;
+    background: #f7faff; border: 1px solid #8aa8d6; border-radius: 4px;
+    cursor: pointer; font-weight: bold; font-size: 12px; color: #0c4da2;
+  }
+  .bm-row:hover { background: #e3efff; }
+  .cnt-badge {
+    background: #0c4da2; color: #fff; padding: 1px 6px;
+    border-radius: 10px; font-size: 11px;
+  }
+  .file-card {
+    background: #fff; border: 1px solid #9ab8e4;
+    border-radius: 4px; padding: 7px; margin-bottom: 6px;
+  }
+  .file-title { font-weight: bold; font-size: 12px; color: #0c4da2; }
+  .file-desc { font-size: 11px; color: #333; margin: 3px 0; }
+  .file-meta { font-size: 10px; color: #666; margin-bottom: 5px; }
+  .btn-s {
+    padding: 4px 8px; font-size: 11px; font-weight: bold;
+    border: 1px solid #8aa8d6; border-radius: 3px;
+    background: #eef4fc; color: #0c4da2; cursor: pointer; margin: 1px;
+  }
+  .btn-blue { background: #0c4da2; color: #fff; border-color: #083570; }
+  .btn-green { background: #1e8e3e; color: #fff; border-color: #13632a; }
+  input[type="text"], input[type="password"], select {
+    width: 100%; padding: 5px; margin: 3px 0 6px;
+    border: 1px solid #8aa8d6; border-radius: 4px; font-size: 12px;
+  }
+  .chat-box {
+    max-height: 180px; overflow-y: auto;
+    background: #fff; border: 1px solid #8aa8d6;
+    padding: 6px; margin-top: 6px; font-size: 11px;
+  }
+  .chat-line { border-bottom: 1px dashed #d0dff5; padding: 3px 0; }
+  .chat-time { color: #777; font-size: 10px; }
+  .chat-nick { font-weight: bold; color: #0c4da2; cursor: pointer; }
+  .soft-keys {
+    display: flex; justify-content: space-between;
+    background: #0c4da2; color: #fff; padding: 6px 10px;
+    font-weight: bold; font-size: 12px;
+  }
+  .soft-keys span { cursor: pointer; }
+</style>
 </head>
 <body>
-<div class="phone-screen">
-  <div class="logo-banner">
-    <svg class="logo-svg" viewBox="0 0 260 115" xmlns="http://w3.org">
-      <text x="130" y="24" text-anchor="middle" font-family="Arial Black, Tahoma, sans-serif" font-weight="900" font-size="14" fill="#0c4da2" letter-spacing="1.5">SAMSUNG</text>
-      <path d="M35,38 L66,38 L66,48 L48,48 L48,58 L62,58 L62,68 L48,68 L48,88 L35,88 Z" fill="#f58220"/>
-      <circle cx="41" cy="31" r="5" fill="#f58220"/>
-      <path d="M73,44 L86,44 L86,68 C86,74 89,77 94,77 C99,77 102,74 102,68 L102,44 L115,44 L115,69 C115,82 106,89 94,89 C82,89 73,82 73,69 Z" fill="#b43e8f"/>
-      <circle cx="94" cy="54" r="4" fill="#b43e8f"/>
-      <path d="M123,44 L135,44 L151,68 L151,44 L163,44 L163,88 L151,88 L135,64 L135,88 L123,88 Z" fill="#0089cf"/>
-      <text x="172" y="85" font-family="Arial, Tahoma, sans-serif" font-weight="bold" font-size="28" fill="#58595b">Club</text>
-      <text x="130" y="106" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="11.5" fill="#333333">https://samsungmobile.com</text>
-    </svg>
+
+<div class="phone-shell">
+  <div class="top-brand">
+    <div><span class="f-logo">F</span>Samsung Fun Club</div>
+    <div style="font-size:10px; color:#ffcc00;">https://samsungmobile.com</div>
   </div>
 
-  <div class="top-bar">
-    <span id="user-badge" style="font-weight:bold;color:#0c4da2;font-size:11px;">Гость</span>
-    <div class="header-title" id="screen-title">Зона обмена</div>
+  <div class="status-bar">
+    <span id="user-badge">Гость</span>
+    <span>БД: <b id="db-ind">...</b> • ✉ 🔊 🎵 <span id="clock-txt">00:00</span></span>
   </div>
 
-  <div class="sys-icons">
-    <span>✉ 🔊 🎵 <b id="db-ind" style="color:#aa5500;">24/7...</b></span>
-    <span id="clock-txt">09:42</span>
+  <div class="screen-hdr">
+    <span id="screen-title">Зона обмена</span>
+    <span>SAMSUNG</span>
   </div>
 
   <div class="main-tabs">
-    <button id="m-tab-files" class="active" onclick="openMainTab('files')">Зона обмена</button>
-    <button id="m-tab-chat" class="hidden" onclick="openMainTab('chat')">Чат</button>
-    <button id="m-tab-upload" class="hidden" onclick="openMainTab('upload')">Загрузить</button>
-    <button id="m-tab-notif" onclick="openMainTab('notif')">Уведомл.<span id="notif-cnt" class="badge-notif hidden">0</span></button>
-    <button id="m-tab-auth" onclick="openMainTab('auth')">Вход / Рег.</button>
-    <button id="m-tab-account" class="hidden" onclick="openMainTab('account')">Аккаунт</button>
+    <button class="m-tab active" id="m-tab-files" onclick="openMainTab('files')">Зона обмена</button>
+    <button class="m-tab hidden" id="m-tab-chat" onclick="openMainTab('chat')">Чат</button>
+    <button class="m-tab hidden" id="m-tab-upload" onclick="openMainTab('upload')">Загрузить</button>
+    <button class="m-tab" id="m-tab-notif" onclick="openMainTab('notif')">Уведомл. <span id="notif-cnt" class="hidden">0</span></button>
+    <button class="m-tab" id="m-tab-auth" onclick="openMainTab('auth')">Вход / Рег.</button>
+    <button class="m-tab hidden" id="m-tab-account" onclick="openMainTab('account')">Аккаунт</button>
   </div>
+  <div class="screen-body">
+    <!-- 1. ЗОНА ОБМЕНА -->
+    <div id="sec-files">
+      <div id="bookmarks-menu">
+        <div class="bm-row" onclick="openCategory('GAME', 'Java-Игры (.jar/.jad)')">
+          <span>Java-Игры (.jar/.jad)</span><span class="cnt-badge" id="cnt-GAME">0</span>
+        </div>
+        <div class="bm-row" onclick="openCategory('SOUND', 'МР3 и звуки')">
+          <span>МР3 и звуки</span><span class="cnt-badge" id="cnt-SOUND">0</span>
+        </div>
+        <div class="bm-row" onclick="openCategory('THEME', 'Картинки и Темы (.smt)')">
+          <span>Картинки и Темы (.smt)</span><span class="cnt-badge" id="cnt-THEME">0</span>
+        </div>
+        <div class="bm-row" onclick="openCategory('VIDEO', 'Видео и Анимации')">
+          <span>Видео и Анимации</span><span class="cnt-badge" id="cnt-VIDEO">0</span>
+        </div>
+        <div class="bm-row" onclick="openCategory('APP', 'Программы и Софт')">
+          <span>Программы и Софт</span><span class="cnt-badge" id="cnt-APP">0</span>
+        </div>
+      </div>
 
-  <div id="sec-files">
-    <div id="bookmarks-menu" class="bookmark-list">
-      <div class="bm-row selected" onclick="openCategory('GAME', 'Java-Игры')">
-        <div class="bm-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4,2 H15 L20,7 V22 H4 Z" fill="#c837ab"/><circle cx="7" cy="18" r="5" fill="#2b7de9"/></svg></div>
-        <span>Java-Игры (.jar/.jad)</span>
-        <span class="bm-count" id="cnt-GAME">0</span>
-      </div>
-      <div class="bm-row" onclick="openCategory('SOUND', 'МР3 и звуки')">
-        <div class="bm-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4,2 H15 L20,7 V22 H4 Z" fill="#c837ab"/><circle cx="7" cy="18" r="5" fill="#2b7de9"/></svg></div>
-        <span>МР3 и звуки</span>
-        <span class="bm-count" id="cnt-SOUND">0</span>
-      </div>
-      <div class="bm-row" onclick="openCategory('THEME', 'Картинки и Темы')">
-        <div class="bm-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4,2 H15 L20,7 V22 H4 Z" fill="#c837ab"/><circle cx="7" cy="18" r="5" fill="#2b7de9"/></svg></div>
-        <span>Картинки и Темы (.smt)</span>
-        <span class="bm-count" id="cnt-THEME">0</span>
-      </div>
-      <div class="bm-row" onclick="openCategory('VIDEO', 'Видео и Анимации')">
-        <div class="bm-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4,2 H15 L20,7 V22 H4 Z" fill="#c837ab"/><circle cx="7" cy="18" r="5" fill="#2b7de9"/></svg></div>
-        <span>Видео и Анимации</span>
-        <span class="bm-count" id="cnt-VIDEO">0</span>
-      </div>
-      <div class="bm-row" onclick="openCategory('APP', 'Программы')">
-        <div class="bm-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4,2 H15 L20,7 V22 H4 Z" fill="#e6b800"/><circle cx="7" cy="18" r="5" fill="#2b7de9"/></svg></div>
-        <span>Программы и Софт</span>
-        <span class="bm-count" id="cnt-APP">0</span>
+      <div id="category-view" class="hidden">
+        <div class="box-panel" style="cursor:pointer; font-weight:bold; color:#0c4da2;" onclick="backToBookmarks()">
+          <span id="cat-header-name">◀ Назад к закладкам</span> [Список]
+        </div>
+        <div id="files-list"></div>
       </div>
     </div>
 
-    <div id="category-view" class="section-area hidden">
-      <div class="back-strip" onclick="backToBookmarks()">
-        <span id="cat-header-name">◀ Назад к закладкам</span>
-        <span>[Список]</span>
+    <!-- 2. ЧАТ-КОМНАТЫ -->
+    <div id="sec-chat" class="hidden">
+      <div id="rooms-menu">
+        <div class="box-panel">
+          <b>Создать / войти в свою комнату:</b>
+          <input type="text" id="custom-room-input" placeholder="Название комнаты..." />
+          <button class="btn-s btn-blue" onclick="joinCustomRoom()">Открыть комнату</button>
+        </div>
+        <div class="bm-row" onclick="enterRoom('Общий зал')"><span>💬 Общий зал Fun Club</span><span>▶</span></div>
+        <div class="bm-row" onclick="enterRoom('Java и Прошивки')"><span>⚙ Java и Прошивки</span><span>▶</span></div>
+        <div class="bm-row" onclick="enterRoom('Игры 220x176')"><span>🎮 Игры 220x176</span><span>▶</span></div>
       </div>
-      <div id="files-list"></div>
+
+      <div id="active-room-view" class="hidden">
+        <div class="box-panel" style="cursor:pointer; font-weight:bold; color:#0c4da2;" onclick="backToRooms()">
+          <span id="active-room-title">◀ Комнаты</span> [Комнаты]
+        </div>
+        <div class="box-panel">
+          Вы пишете как: <b id="chat-my-nick"></b>
+          <input type="text" id="chat-msg" placeholder="Сообщение..." maxlength="180" />
+          <button class="btn-s btn-blue" onclick="sendChat()">Отправить</button>
+          <button class="btn-s" onclick="toggleInviteBox()">Пригласить друга</button>
+          <div id="invite-box" class="hidden" style="margin-top:5px; border-top:1px solid #ccc; padding-top:5px;">
+            Кого пригласить (ник друга):
+            <input type="text" id="inv-to-nick" placeholder="Ник друга..." />
+            <button class="btn-s btn-green" onclick="sendInvite()">Отправить приглашение</button>
+          </div>
+        </div>
+        <div class="chat-box" id="chat-messages">Загрузка сообщений...</div>
+      </div>
     </div>
-  </div>
-  <div id="sec-chat" class="section-area hidden">
-    <div id="rooms-menu">
+
+    <!-- 3. ЗАГРУЗКА ФАЙЛА -->
+    <div id="sec-upload" class="hidden">
       <div class="box-panel">
-        <label>Создать / войти в свою комнату:</label>
-        <input type="text" id="custom-room-input" placeholder="Например: E2222_VIP" />
-        <button class="btn-s btn-blue" style="width:100%;" onclick="joinCustomRoom()">Открыть комнату</button>
+        Название файла:
+        <input type="text" id="up-title" />
+        Закладка (Категория):
+        <select id="up-cat">
+          <option value="GAME">Java-Игры (.jar)</option>
+          <option value="SOUND">МР3 и звуки (.mp3/.wav/.mid)</option>
+          <option value="THEME">Картинки и Темы (.smt/.jpg/.png)</option>
+          <option value="VIDEO">Видео и Анимации (.3gp/.mp4/.gif)</option>
+          <option value="APP">Программы и Софт (.jar)</option>
+        </select>
+        Описание:
+        <input type="text" id="up-desc" />
+        Выбери файл:
+        <input type="file" id="up-file" />
+        Пароль админа для публикации:
+        <input type="password" id="up-pass" />
+        <button class="btn-s btn-green" id="up-btn" onclick="uploadFile()">Загрузить в зону обмена</button>
+        <div id="up-status" style="margin-top:4px; font-weight:bold;"></div>
       </div>
-      <div class="bookmark-list" style="border:1px solid #99aabb;">
-        <div class="bm-row selected" onclick="enterRoom('Общий зал')">
-          <span>💬 Общий зал Fun Club</span><span class="bm-count">▶</span>
+    </div>
+
+    <!-- 4. УВЕДОМЛЕНИЯ -->
+    <div id="sec-notif" class="hidden">
+      <div class="box-panel" style="display:flex; justify-content:space-between;">
+        <b>Уведомления и приглашения</b>
+        <button class="btn-s" onclick="loadInvites()">[Обновить]</button>
+      </div>
+      <div id="notif-list">Загрузка уведомлений...</div>
+    </div>
+    <!-- 5. ВХОД И РЕГИСТРАЦИЯ -->
+    <div id="sec-auth" class="hidden">
+      <div style="margin-bottom:6px;">
+        <button class="btn-s btn-blue" onclick="showAuthMode('login')">Вход</button>
+        <button class="btn-s" onclick="showAuthMode('register')">Регистрация</button>
+      </div>
+
+      <div id="auth-login-box" class="box-panel">
+        <div id="login-step-1">
+          <div style="font-size:11px; color:#333; margin-bottom:5px;">
+            💡 <b>Подсказка:</b> Регистр букв в пароле учитывается! Пароли <b>password123</b> и <b>PASSword123</b> — это разные пароли.
+          </div>
+          Логин (Ник):
+          <input type="text" id="login-nick" />
+          Пароль:
+          <input type="password" id="login-pass" />
+          <button class="btn-s btn-blue" id="btn-do-login" onclick="doLogin()">Войти в Samsung Fun Club</button>
         </div>
-        <div class="bm-row" onclick="enterRoom('Java и Прошивки')">
-          <span>⚙️ Java и Прошивки</span><span class="bm-count">▶</span>
+
+        <div id="login-guard-step" class="hidden">
+          <b>🛡 Защита аккаунта Fun Guard</b><br />
+          Секретный вопрос: <b id="login-guard-q" style="color:#0c4da2;"></b><br />
+          Ваш секретный ответ:
+          <input type="text" id="login-guard-a" />
+          <button class="btn-s btn-green" onclick="verifyFunGuardLogin()">Подтвердить вход</button>
+          <button class="btn-s" onclick="cancelFunGuardLogin()">Назад</button>
         </div>
-        <div class="bm-row" onclick="enterRoom('Игры 220x176')">
-          <span>🎮 Игры 220x176</span><span class="bm-count">▶</span>
-        </div>
-      </div>
-    </div>
 
-    <div id="active-room-view" class="hidden">
-      <div class="back-strip" onclick="backToRooms()">
-        <span id="active-room-title">◀ Комната: Общий зал</span>
-        <span>[Комнаты]</span>
-      </div>
-      <div class="box-panel">
-        <div style="font-size:11px;margin-bottom:4px;">Вы пишете как: <b id="chat-my-nick" style="color:#0c4da2;"></b></div>
-        <input type="text" id="chat-msg" maxlength="180" placeholder="Напиши в комнату..." onkeydown="if(event.key==='Enter') sendChat()" />
-        <button class="btn-s btn-green" onclick="sendChat()">Отправить</button>
-        <button class="btn-s btn-orange" onclick="toggleInviteBox()">Пригласить друга</button>
-        <div id="invite-box" class="hidden" style="margin-top:6px;padding-top:6px;border-top:1px dashed #99aabb;">
-          <label>Кого пригласить (ник друга):</label>
-          <input type="text" id="inv-to-nick" maxlength="16" placeholder="Введи ник друга" />
-          <button class="btn-s btn-blue" style="width:100%;" onclick="sendInvite()">Отправить приглашение</button>
-        </div>
-      </div>
-      <div class="chat-box" id="chat-messages">Загрузка сообщений...</div>
-    </div>
-  </div>
-
-  <div id="sec-upload" class="section-area hidden">
-    <div class="box-panel">
-      <label>Название файла:</label>
-      <input type="text" id="up-title" placeholder="Например: Видеоприкол / Тема XP" />
-      <label>Закладка (Категория):</label>
-      <select id="up-cat">
-        <option value="GAME">Java-Игры (.jar)</option>
-        <option value="SOUND">МР3 и звуки (.mp3/.wav/.mid)</option>
-        <option value="THEME">Картинки и Темы (.smt/.jpg/.png)</option>
-        <option value="VIDEO">Видео и Анимации (.3gp/.mp4/.gif)</option>
-        <option value="APP">Программы и Софт (.jar)</option>
-      </select>
-      <label>Описание:</label>
-      <input type="text" id="up-desc" placeholder="Для Samsung GT-E2222 (220x176)" />
-      <label>Выбери файл:</label>
-      <input type="file" id="up-file" />
-      <label>Пароль админа для публикации:</label>
-      <input type="password" id="up-pass" placeholder="2222" />
-      <button id="up-btn" class="btn-s btn-green" style="width:100%;padding:6px;" onclick="uploadFile()">Загрузить в зону обмена</button>
-      <div id="up-status" style="margin-top:5px;font-weight:bold;color:#0c4da2;"></div>
-    </div>
-  </div>
-
-  <div id="sec-notif" class="section-area hidden">
-    <div class="back-strip" onclick="loadInvites()">
-      <span>Уведомления и приглашения</span>
-      <span>[Обновить]</span>
-    </div>
-    <div id="notif-list">Загрузка уведомлений...</div>
-  </div>
-
-  <div id="sec-auth" class="section-area hidden">
-    <div style="display:flex;gap:4px;margin-bottom:6px;">
-      <button class="btn-s btn-blue" style="flex:1;" onclick="showAuthMode('login')">Вход</button>
-      <button class="btn-s btn-green" style="flex:1;" onclick="showAuthMode('register')">Регистрация</button>
-    </div>
-
-    <div id="auth-login-box" class="box-panel">
-      <div id="login-step-1">
-        <div class="hint-box">
-          💡 <b>Подсказка:</b> Регистр букв в пароле учитывается! Пароли <b>password123</b> и <b>PASSword123</b> — это разные пароли.
-        </div>
-        <label>Логин (Ник):</label>
-        <input type="text" id="login-nick" placeholder="Введи свой ник" />
-        <label>Пароль:</label>
-        <input type="password" id="login-pass" placeholder="Введи пароль" onkeydown="if(event.key==='Enter') doLogin()" />
-        <button id="btn-do-login" class="btn-s btn-blue" style="width:100%;padding:6px;" onclick="doLogin()">Войти в Samsung Fun Club</button>
+        <div id="login-status" style="margin-top:4px; font-weight:bold;"></div>
       </div>
 
-      <!-- Второй шаг входа: проверка Fun Guard -->
-      <div id="login-guard-step" class="guard-box hidden">
-        <div style="font-weight:bold;color:#0c4da2;margin-bottom:4px;">🛡️ Защита аккаунта Fun Guard</div>
-        <div style="font-size:11px;margin-bottom:4px;">Секретный вопрос: <b id="login-guard-q"></b></div>
-        <label>Ваш секретный ответ:</label>
-        <input type="text" id="login-guard-a" placeholder="Введите ответ" onkeydown="if(event.key==='Enter') verifyFunGuardLogin()" />
-        <button class="btn-s btn-green" style="width:100%;padding:6px;margin-bottom:4px;" onclick="verifyFunGuardLogin()">Подтвердить вход</button>
-        <button class="btn-s btn-orange" style="width:100%;" onclick="cancelFunGuardLogin()">Назад</button>
-      </div>
-
-      <div id="login-status" style="margin-top:5px;font-weight:bold;color:#cc0000;"></div>
-    </div>
-
-    <div id="auth-reg-box" class="box-panel hidden">
-      <label>Придумай Ник (Логин):</label>
-      <input type="text" id="reg-nick" maxlength="16" placeholder="Например: SamsungFan" />
-      <label>Электронная почта (Email):</label>
-      <input type="email" id="reg-email" placeholder="example@mail.ru" />
-      <label>Придумай Пароль (мин. 8 символов, только латиница/цифры):</label>
-      <input type="password" id="reg-pass" placeholder="Например: MyPass2026" />
-
-      <!-- Настройка Fun Guard при регистрации -->
-      <div class="guard-box">
-        <label style="cursor:pointer;display:flex;align-items:center;gap:6px;margin:0;">
-          <input type="checkbox" id="reg-guard-chk" onchange="toggleRegGuard()" />
-          <span>🛡️ Поставить защиту Fun Guard</span>
+      <div id="auth-reg-box" class="box-panel hidden">
+        Придумай Ник (Логин):
+        <input type="text" id="reg-nick" />
+        Электронная почта (Email):
+        <input type="text" id="reg-email" />
+        Придумай Пароль (мин. 8 символов, только латиница/цифры):
+        <input type="password" id="reg-pass" />
+        <label style="display:block; margin:4px 0;">
+          <input type="checkbox" id="reg-guard-chk" onchange="toggleRegGuard()" /> 🛡 Поставить защиту Fun Guard
         </label>
-        <div id="reg-guard-fields" class="hidden" style="margin-top:6px;">
-          <label>Секретный вопрос:</label>
-          <input type="text" id="reg-guard-q" maxlength="80" placeholder="Например: Мой первый телефон?" />
-          <label>Секретный ответ (один):</label>
-          <input type="text" id="reg-guard-a" maxlength="40" placeholder="Например: E2222" />
+        <div id="reg-guard-fields" class="hidden">
+          Секретный вопрос:
+          <input type="text" id="reg-guard-q" />
+          Секретный ответ (один):
+          <input type="text" id="reg-guard-a" />
         </div>
+        <button class="btn-s btn-green" id="btn-do-reg" onclick="doRegister()">Зарегистрироваться</button>
+        <div id="reg-status" style="margin-top:4px; font-weight:bold;"></div>
+      </div>
+    </div>
+
+    <!-- 6. АККАУНТ -->
+    <div id="sec-account" class="hidden">
+      <div class="box-panel">
+        <b>⚙ Параметры аккаунта Fun Club</b><br />
+        Ник (Логин): <b id="acc-nick-val"></b><br />
+        Почта: <b id="acc-email-val"></b><br />
+        Защита Fun Guard: <b id="acc-guard-state"></b>
       </div>
 
-      <button id="btn-do-reg" class="btn-s btn-green" style="width:100%;padding:6px;" onclick="doRegister()">Зарегистрироваться</button>
-      <div id="reg-status" style="margin-top:5px;font-weight:bold;color:#cc0000;"></div>
+      <div class="box-panel">
+        <b>🛡 Поставить защиту Fun Guard</b>
+        <input type="text" id="acc-guard-q" placeholder="Секретный вопрос..." />
+        <input type="text" id="acc-guard-a" placeholder="Секретный ответ..." />
+        <button class="btn-s btn-green" onclick="saveAccountGuard(true)">Включить / Обновить</button>
+        <button class="btn-s" onclick="saveAccountGuard(false)">Отключить</button>
+      </div>
+
+      <div class="box-panel">
+        Сменить пароль (мин. 8 латинских символов):
+        <input type="password" id="acc-new-pass" />
+        <button class="btn-s btn-blue" onclick="changeAccountPassword()">Сохранить новый пароль</button>
+      </div>
+
+      <button class="btn-s" style="background:#cc0000; color:#fff; width:100%;" onclick="doLogout()">Выйти из аккаунта</button>
+      <div id="acc-status" style="margin-top:4px; font-weight:bold;"></div>
     </div>
   </div>
 
-  <div id="sec-account" class="section-area hidden">
-    <div class="box-panel">
-      <div style="font-weight:bold;color:#0c4da2;margin-bottom:6px;font-size:13px;">⚙️ Параметры аккаунта Fun Club</div>
-      <div style="margin-bottom:4px;">Ник (Логин): <b id="acc-nick-val"></b></div>
-      <div style="margin-bottom:4px;">Почта: <b id="acc-email-val"></b></div>
-      <div style="margin-bottom:8px;">Защита Fun Guard: <b id="acc-guard-state"></b></div>
-
-      <div class="guard-box">
-  <div style="display:flex;align-items:center;gap:6px;cursor:pointer;" onclick="var c=document.getElementById('reg-guard-chk');c.checked=!c.checked;toggleRegGuard();">
-    <input type="checkbox" id="reg-guard-chk" style="width:auto;margin:0;" onclick="event.stopPropagation();toggleRegGuard();" />
-    <b>🛡️ Поставить защиту Fun Guard</b>
-  </div>
-  <div id="reg-guard-fields" class="hidden" style="margin-top:6px;">
-    <label>Секретный вопрос:</label>
-    <input type="text" id="reg-guard-q" maxlength="80" placeholder="Например: Мой первый телефон?" />
-    <label>Секретный ответ (один):</label>
-    <input type="text" id="reg-guard-a" maxlength="40" placeholder="Например: E2222" />
-  </div>
-</div>
-
-
-      <label>Сменить пароль (мин. 8 латинских символов):</label>
-      <input type="password" id="acc-new-pass" placeholder="Новый пароль" />
-      <button class="btn-s btn-blue" style="width:100%;margin-bottom:6px;" onclick="changeAccountPassword()">Сохранить новый пароль</button>
-      <div id="acc-status" style="margin-bottom:6px;font-weight:bold;color:#008833;"></div>
-
-      <button class="btn-s btn-red" style="width:100%;padding:6px;" onclick="doLogout()">Выйти из аккаунта</button>
-    </div>
-  </div>
-
-  <div class="softkeys">
-    <div id="sk-left" onclick="openMainTab('auth')">Вход</div>
-    <div onclick="openMainTab('files')">Зона обмена</div>
-    <div onclick="handleBackKey()">Назад</div>
+  <div class="soft-keys">
+    <span id="sk-left" onclick="openMainTab('auth')">Вход</span>
+    <span onclick="openMainTab('files')">Зона обмена</span>
+    <span onclick="handleBackKey()">Назад</span>
   </div>
 </div>
 
