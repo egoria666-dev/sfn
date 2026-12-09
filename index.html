@@ -3,112 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samsung Fun Club — GT-E2222 (24/7 PostgreSQL)</title>
+  <title>Samsung Fun Club — GT-E2222 (24/7)</title>
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      padding: 6px;
-      background-color: #d8e4f2;
-      font-family: Tahoma, Arial, sans-serif;
-      font-size: 12px;
-      color: #112233;
-      display: flex;
-      justify-content: center;
+      margin: 0; padding: 6px; background: #d8e4f2;
+      font-family: Tahoma, Arial, sans-serif; font-size: 12px; color: #112233;
+      display: flex; justify-content: center;
     }
     .container {
-      width: 100%;
-      max-width: 340px;
-      background: #ffffff;
-      border: 2px solid #0055aa;
-      box-shadow: 0 3px 10px rgba(0, 40, 100, 0.2);
+      width: 100%; max-width: 340px; background: #fff;
+      border: 2px solid #0055aa; box-shadow: 0 3px 10px rgba(0,40,100,0.2);
     }
     .logo-bar {
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%);
-      text-align: center;
-      padding: 6px 4px 2px 4px;
-      border-bottom: 2px solid #0055aa;
+      background: linear-gradient(180deg, #fff 0%, #e4e9f0 100%);
+      text-align: center; padding: 6px 4px 2px 4px; border-bottom: 2px solid #0055aa;
     }
-    .logo-svg {
-      width: 190px;
-      height: auto;
-      display: inline-block;
-    }
+    .logo-svg { width: 190px; height: auto; display: inline-block; }
     .sub-header {
-      background: #0055aa;
-      color: #ffff66;
-      text-align: center;
-      font-weight: bold;
-      padding: 4px;
-      font-size: 11px;
+      background: #0055aa; color: #ffff66; text-align: center;
+      font-weight: bold; padding: 4px; font-size: 11px;
     }
-    .nav {
-      display: flex;
-      background: #0b2c54;
-      border-bottom: 2px solid #0088ee;
-    }
+    .nav { display: flex; background: #0b2c54; border-bottom: 2px solid #0088ee; }
     .nav button {
-      flex: 1;
-      background: none;
-      border: none;
-      border-right: 1px solid #224c80;
-      color: #ffffff;
-      font-weight: bold;
-      padding: 6px 2px;
-      cursor: pointer;
-      font-size: 11px;
+      flex: 1; background: none; border: none; border-right: 1px solid #224c80;
+      color: #fff; font-weight: bold; padding: 6px 2px; cursor: pointer; font-size: 11px;
     }
     .nav button:last-child { border-right: none; }
-    .nav button.active {
-      background: #ff8800;
-      color: #ffffff;
-    }
+    .nav button.active { background: #ff8800; color: #fff; }
     .status-bar {
-      background: #eef6ff;
-      border-bottom: 1px solid #b8d4f5;
-      padding: 3px 6px;
-      font-size: 10px;
-      color: #225588;
-      display: flex;
-      justify-content: space-between;
+      background: #eef6ff; border-bottom: 1px solid #b8d4f5;
+      padding: 3px 6px; font-size: 10px; color: #225588;
+      display: flex; justify-content: space-between;
     }
     .content { padding: 6px; }
     .filter-bar {
-      background: #f0f5fa;
-      border: 1px solid #c5daf0;
-      padding: 4px;
-      margin-bottom: 6px;
-      text-align: center;
-      font-size: 11px;
+      background: #f0f5fa; border: 1px solid #c5daf0;
+      padding: 4px; margin-bottom: 6px; text-align: center; font-size: 11px;
     }
-    .filter-bar a {
-      color: #0055aa;
-      text-decoration: none;
-      font-weight: bold;
-      margin: 0 3px;
-      cursor: pointer;
-    }
+    .filter-bar a { color: #0055aa; text-decoration: none; font-weight: bold; margin: 0 3px; cursor: pointer; }
     .card {
-      border: 1px solid #b8d0eb;
-      background: #f9fcff;
-      padding: 6px;
-      margin-bottom: 6px;
-      display: flex;
-      gap: 6px;
-      align-items: flex-start;
+      border: 1px solid #b8d0eb; background: #f9fcff;
+      padding: 6px; margin-bottom: 6px; display: flex; gap: 6px; align-items: flex-start;
     }
     .cat-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 5px;
-      color: #fff;
-      font-weight: bold;
-      font-size: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      text-align: center;
+      width: 34px; height: 34px; border-radius: 5px; color: #fff;
+      font-weight: bold; font-size: 10px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
     }
     .ic-GAME { background: linear-gradient(135deg, #ff7700, #dd3300); }
     .ic-APP { background: linear-gradient(135deg, #0088ee, #0044aa); }
@@ -119,76 +60,36 @@
     .card-desc { font-size: 11px; color: #334455; margin: 2px 0; }
     .card-meta { font-size: 10px; color: #667788; margin-bottom: 4px; }
     .btn {
-      display: inline-block;
-      padding: 3px 7px;
-      font-size: 11px;
-      font-weight: bold;
-      color: #fff;
-      text-decoration: none;
-      border: none;
-      border-radius: 3px;
-      cursor: pointer;
-      margin-right: 3px;
+      display: inline-block; padding: 3px 7px; font-size: 11px; font-weight: bold;
+      color: #fff; text-decoration: none; border: none; border-radius: 3px; cursor: pointer; margin-right: 3px;
     }
     .btn-dl { background: #0066cc; }
     .btn-jad { background: #009944; }
-    .form-box {
-      background: #f2f7fd;
-      border: 1px solid #b8d4f5;
-      padding: 6px;
-      margin-bottom: 6px;
-    }
+    .form-box { background: #f2f7fd; border: 1px solid #b8d4f5; padding: 6px; margin-bottom: 6px; }
     .form-box label { display: block; font-weight: bold; margin-bottom: 2px; font-size: 11px; }
     .form-box input, .form-box select {
-      width: 100%;
-      padding: 4px;
-      margin-bottom: 6px;
-      border: 1px solid #7aa8db;
-      font-size: 12px;
+      width: 100%; padding: 4px; margin-bottom: 6px; border: 1px solid #7aa8db; font-size: 12px;
     }
-    .chat-list {
-      max-height: 280px;
-      overflow-y: auto;
-      border: 1px solid #c5daf0;
-      background: #ffffff;
-      padding: 4px;
-    }
-    .chat-item {
-      border-bottom: 1px dashed #d0e0f0;
-      padding: 4px 2px;
-      word-wrap: break-word;
-    }
-    .chat-item:last-child { border-bottom: none; }
+    .chat-list { max-height: 280px; overflow-y: auto; border: 1px solid #c5daf0; background: #fff; padding: 4px; }
+    .chat-item { border-bottom: 1px dashed #d0e0f0; padding: 4px 2px; word-wrap: break-word; }
     .c-time { color: #778899; font-size: 10px; }
     .c-nick { color: #0055aa; font-weight: bold; }
-    .footer {
-      background: #e6eff8;
-      border-top: 1px solid #b8d4f5;
-      text-align: center;
-      font-size: 10px;
-      color: #446688;
-      padding: 4px;
-    }
+    .footer { background: #e6eff8; border-top: 1px solid #b8d4f5; text-align: center; font-size: 10px; color: #446688; padding: 4px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
 <div class="container">
   <div class="logo-bar">
-    <!-- Фирменный логотип Samsung Fun Club -->
     <svg class="logo-svg" viewBox="0 0 260 115" xmlns="http://w3.org">
       <text x="130" y="24" text-anchor="middle" font-family="Arial Black, Tahoma, sans-serif" font-weight="900" font-size="14" fill="#0c4da2" letter-spacing="1.5">SAMSUNG</text>
-      <!-- Оранжевая F -->
       <path d="M35,38 L66,38 L66,48 L48,48 L48,58 L62,58 L62,68 L48,68 L48,88 L35,88 Z" fill="#f58220"/>
       <circle cx="41" cy="31" r="5" fill="#f58220"/>
-      <!-- Фиолетовая U -->
       <path d="M73,44 L86,44 L86,68 C86,74 89,77 94,77 C99,77 102,74 102,68 L102,44 L115,44 L115,69 C115,82 106,89 94,89 C82,89 73,82 73,69 Z" fill="#b43e8f"/>
       <circle cx="94" cy="54" r="4" fill="#b43e8f"/>
-      <!-- Голубая N -->
       <path d="M123,44 L135,44 L151,68 L151,44 L163,44 L163,88 L151,88 L135,64 L135,88 L123,88 Z" fill="#0089cf"/>
-      <!-- Club -->
       <text x="172" y="85" font-family="Arial, Tahoma, sans-serif" font-weight="bold" font-size="28" fill="#58595b">Club</text>
-      <text x="130" y="106" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="11.5" fill="#333333">www.samsungmobile.com</text>
+      <text x="130" y="106" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="11.5" fill="#333333">https://samsungmobile.com</text>
     </svg>
   </div>
   <div class="sub-header">ПОРТАЛ ДЛЯ SAMSUNG GT-E2222 (220x176)</div>
@@ -205,7 +106,6 @@
   </div>
 
   <div class="content">
-    <!-- ВКЛАДКА 1: КАТАЛОГ -->
     <div id="view-catalog">
       <div class="filter-bar">
         <a onclick="setFilter('ALL')">Все</a> |
@@ -214,15 +114,14 @@
         <a onclick="setFilter('THEME')">Темы</a> |
         <a onclick="setFilter('SOUND')">Звуки</a>
       </div>
-      <div id="files-container">Загрузка каталога из PostgreSQL...</div>
+      <div id="files-container">Загрузка каталога...</div>
     </div>
 
-    <!-- ВКЛАДКА 2: ОБЩИЙ ЧАТ -->
     <div id="view-chat" class="hidden">
       <div class="form-box">
         <label>Ник (необязательно):</label>
         <input type="text" id="chat-nick" maxlength="18" placeholder="Аноним_E2222" />
-        <label>Сообщение в общий чат:</label>
+        <label>Сообщение:</label>
         <input type="text" id="chat-msg" maxlength="180" placeholder="Привет с Samsung E2222!" onkeydown="if(event.key==='Enter') sendChat()" />
         <button class="btn btn-jad" style="width:100%;padding:6px;" onclick="sendChat()">Отправить сообщение</button>
       </div>
@@ -232,21 +131,20 @@
       <div class="chat-list" id="chat-container">Загрузка сообщений...</div>
     </div>
 
-    <!-- ВКЛАДКА 3: ЗАГРУЗКА ФАЙЛОВ -->
     <div id="view-upload" class="hidden">
       <div class="form-box">
-        <label>Название игры / темы / программы:</label>
-        <input type="text" id="up-title" placeholder="Например: Comcraft 3D / Тема XP" />
+        <label>Название файла:</label>
+        <input type="text" id="up-title" placeholder="Comcraft 3D / Тема XP" />
         <label>Категория:</label>
         <select id="up-cat">
           <option value="GAME">Игра (.jar)</option>
           <option value="APP">Программа (.jar)</option>
           <option value="THEME">Тема (.smt)</option>
-          <option value="SOUND">Звук / Рингтон (.wav/.mp3/.mid)</option>
+          <option value="SOUND">Звук (.wav/.mp3/.mid)</option>
         </select>
-        <label>Короткое описание:</label>
-        <input type="text" id="up-desc" placeholder="Идёт на экране 220x176 без тормозов" />
-        <label>Выбери файл (.jar, .smt, .wav, .mp3):</label>
+        <label>Описание:</label>
+        <input type="text" id="up-desc" placeholder="Идёт на экране 220x176" />
+        <label>Выбери файл:</label>
         <input type="file" id="up-file" />
         <label>Пароль админа:</label>
         <input type="password" id="up-pass" placeholder="2222" />
@@ -267,75 +165,67 @@
   let currentFilter = "ALL";
   let allFiles = [];
 
-  const headers = {
+  const apiHeaders = {
     "apikey": SUPABASE_KEY,
-    "Authorization": "Bearer " + SUPABASE_KEY,
     "Content-Type": "application/json"
   };
 
-  function esc(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function esc(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
   function switchTab(tab) {
-    document.getElementById("view-catalog").classList.add("hidden");
-    document.getElementById("view-chat").classList.add("hidden");
-    document.getElementById("view-upload").classList.add("hidden");
-    document.getElementById("tab-catalog").classList.remove("active");
-    document.getElementById("tab-chat").classList.remove("active");
-    document.getElementById("tab-upload").classList.remove("active");
+    ["catalog","chat","upload"].forEach(t => {
+      document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+      document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+    });
+    if (tab === "catalog") loadFiles();
+    if (tab === "chat") loadChat();
+  }
 
-    document.getElementById("view-" + tab).classList.remove("hidden");
-    document.getElementById("tab-" + tab).classList.add("active");
+  function setFilter(cat) {
+    currentFilter = cat;
+    renderFiles();
+  }
 
-Используйте код с осторожностью.
-if (tab === "catalog") loadFiles();
-if (tab === "chat") loadChat();
-}
-function setFilter(cat) {
-currentFilter = cat;
-renderFiles();
-}
-async function loadFiles() {
-const statusEl = document.getElementById("db-status");
-try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/files?select=*&order=id.desc, { headers });
-if (!res.ok) throw new Error("HTTP " + res.status);
-allFiles = await res.json();
-statusEl.textContent = "PostgreSQL (24/7)";
-statusEl.style.color = "#008833";
-renderFiles();
-} catch (e) {
-statusEl.textContent = "ошибка сети";
-statusEl.style.color = "#cc0000";
-document.getElementById("files-container").innerHTML = "Не удалось загрузить каталог: " + esc(e.message);
-}
-}
-function renderFiles() {
-const container = document.getElementById("files-container");
-const list = currentFilter === "ALL" ? allFiles : allFiles.filter(f => f.category === currentFilter);
-if (!list.length) {
-container.innerHTML = 'Пока пусто. Нажми Загрузить сверху и добавь первую игру или тему!';
-return;
-}
-container.innerHTML = list.map(f => {
-const isJar = f.filename.toLowerCase().endsWith(".jar");
-const jadBtn = isJar
-? <button class="btn btn-jad" onclick="downloadJad(${f.id})">.JAD</button>
-: "";
-return <div class="card"> <div class="cat-icon ic-${esc(f.category)}">${esc(f.category)}</div> <div class="card-body"> <div class="card-title">${esc(f.title)}</div> <div class="card-desc">${esc(f.description || "")}</div> <div class="card-meta">Файл: ${esc(f.filename)} (${f.size_kb} КБ) • Скачано: ${f.downloads}</div> ${jadBtn} <button class="btn btn-dl" onclick="downloadRealFile(${f.id})">Скачать</button> </div> </div>;
+  async function loadFiles() {
+    const st = document.getElementById("db-status");
+    const box = document.getElementById("files-container");
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/files?select=*&order=id.desc`, { headers: apiHeaders });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`HTTP ${res.status}: ${txt}`);
+      }
+      allFiles = await res.json();
+      st.textContent = "PostgreSQL (24/7)";
+      st.style.color = "#008833";
+      renderFiles();
+    } catch (e) {
+      st.textContent = "ошибка";
+      st.style.color = "#cc0000";
+      box.innerHTML = `<div class="form-box" style="color:#cc0000;">Ошибка подключения к Supabase:<br/><b>${esc(e.message)}</b></div>`;
+    }
+  }
+
+  function renderFiles() {
+    const box = document.getElementById("files-container");
+    const list = currentFilter === "ALL" ? allFiles : allFiles.filter(f => f.category === currentFilter);
+    if (!list.length) {
+      box.innerHTML = '<div class="form-box">База подключена! Пока пусто — нажми <b>Загрузить</b> сверху (пароль 2222) и добавь первый файл!</div>';
+      return;
+    }
+    box.innerHTML = list.map(f => {
+      const isJar = f.filename.toLowerCase().endsWith(".jar");
+const jadBtn = isJar ? <button class="btn btn-jad" onclick="downloadJad(${f.id})">.JAD</button> : "";
+return  <div class="card"> <div class="cat-icon ic-${esc(f.category)}">${esc(f.category)}</div> <div class="card-body"> <div class="card-title">${esc(f.title)}</div> <div class="card-desc">${esc(f.description || "")}</div> <div class="card-meta">Файл: ${esc(f.filename)} (${f.size_kb} КБ) • Скачано: ${f.downloads}</div> ${jadBtn} <button class="btn btn-dl" onclick="downloadRealFile(${f.id})">Скачать</button> </div> </div>;
 }).join("");
 }
 async function downloadRealFile(id) {
 const item = allFiles.find(x => x.id === id);
 if (!item) return;
 fetch(${SUPABASE_URL}/rest/v1/files?id=eq.${id}, {
-method: "PATCH",
-headers,
+method: "PATCH", headers: apiHeaders,
 body: JSON.stringify({ downloads: (item.downloads || 0) + 1 })
 }).then(() => loadFiles());
 window.open(item.file_url, "_blank");
@@ -344,7 +234,7 @@ function downloadJad(id) {
 const item = allFiles.find(x => x.id === id);
 if (!item) return;
 const appName = item.title.replace(/[^\w\s.-]/g, "").trim() || "JavaApp";
-const jadContent = [
+const jad = [
 MIDlet-1: ${appName}, , Main,
 MIDlet-Jar-Size: ${item.size_kb * 1024},
 MIDlet-Jar-URL: ${item.file_url},
@@ -355,16 +245,15 @@ MicroEdition-Configuration: CLDC-1.1,
 MicroEdition-Profile: MIDP-2.0,
 MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write
 ].join("\r\n");
-const blob = new Blob([jadContent], { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" });
 const a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
+a.href = URL.createObjectURL(new Blob([jad], { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" }));
 a.download = item.filename.replace(/.jar$/i, ".jad");
 a.click();
 }
 async function loadChat() {
 const box = document.getElementById("chat-container");
 try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/chat?select=*&order=id.desc&limit=30, { headers });
+const res = await fetch(${SUPABASE_URL}/rest/v1/chat?select=*&order=id.desc&limit=30, { headers: apiHeaders });
 if (!res.ok) throw new Error("HTTP " + res.status);
 const msgs = await res.json();
 if (!msgs.length) {
@@ -373,30 +262,28 @@ return;
 }
 box.innerHTML = msgs.map(m => {
 const d = new Date(m.created_at);
-const timeStr = isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-return <div class="chat-item"> <span class="c-time">[${timeStr}]</span> <span class="c-nick">${esc(m.nick)}:</span> ${esc(m.msg)} </div>;
+const t = isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+return <div class="chat-item"><span class="c-time">[${t}]</span> <span class="c-nick">${esc(m.nick)}:</span> ${esc(m.msg)}</div>;
 }).join("");
 } catch (e) {
-box.innerHTML = "Ошибка загрузки чата: " + esc(e.message);
+box.innerHTML = "Ошибка чата: " + esc(e.message);
 }
 }
 async function sendChat() {
-const nickInput = document.getElementById("chat-nick");
-const msgInput = document.getElementById("chat-msg");
-const nick = nickInput.value.trim() || "Аноним_E2222";
-const msg = msgInput.value.trim();
+const nick = document.getElementById("chat-nick").value.trim() || "Аноним_E2222";
+const msgEl = document.getElementById("chat-msg");
+const msg = msgEl.value.trim();
 if (!msg) return;
-msgInput.value = "";
+msgEl.value = "";
 try {
 const res = await fetch(${SUPABASE_URL}/rest/v1/chat, {
-method: "POST",
-headers,
+method: "POST", headers: apiHeaders,
 body: JSON.stringify({ nick: nick.slice(0, 18), msg: msg.slice(0, 180) })
 });
-if (!res.ok) throw new Error("Ошибка отправки " + res.status);
+if (!res.ok) throw new Error("HTTP " + res.status);
 loadChat();
 } catch (e) {
-alert("Не удалось отправить сообщение: " + e.message);
+alert("Ошибка отправки: " + e.message);
 }
 }
 async function uploadFile() {
@@ -405,75 +292,50 @@ const category = document.getElementById("up-cat").value;
 const description = document.getElementById("up-desc").value.trim();
 const fileInput = document.getElementById("up-file");
 const pass = document.getElementById("up-pass").value;
-const statusEl = document.getElementById("up-status");
+const st = document.getElementById("up-status");
 const btn = document.getElementById("up-btn");
-if (pass !== ADMIN_PASS) {
-statusEl.style.color = "#cc0000";
-statusEl.textContent = "Неверный пароль админа (по умолчанию 2222)!";
-return;
-}
-if (!fileInput.files.length) {
-statusEl.style.color = "#cc0000";
-statusEl.textContent = "Сначала выбери файл с компьютера или телефона!";
-return;
-}
+if (pass !== ADMIN_PASS) { st.style.color="#cc0000"; st.textContent="Неверный пароль (нужен 2222)!"; return; }
+if (!fileInput.files.length) { st.style.color="#cc0000"; st.textContent="Выбери файл!"; return; }
 const file = fileInput.files[0];
 const safeName = ${Date.now()}_${file.name.replace(/[^A-Za-z0-9._-]/g, "_")};
 const sizeKb = Math.max(1, Math.round(file.size / 1024));
 btn.disabled = true;
-statusEl.style.color = "#0055aa";
-statusEl.textContent = "Загружаем файл в облако Supabase Storage...";
+st.style.color = "#0055aa";
+st.textContent = "Загружаем в Supabase Storage...";
 try {
-// 1. Загружаем сам файл в публичный бакет funclub_files
-const uploadRes = await fetch(${SUPABASE_URL}/storage/v1/object/funclub_files/${safeName}, {
+const upRes = await fetch(${SUPABASE_URL}/storage/v1/object/funclub_files/${safeName}, {
 method: "POST",
-headers: {
-"apikey": SUPABASE_KEY,
-"Authorization": "Bearer " + SUPABASE_KEY,
-"Content-Type": file.type || "application/octet-stream"
-},
+headers: { "apikey": SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
 body: file
 });
-if (!uploadRes.ok) throw new Error("Storage error " + uploadRes.status);
+if (!upRes.ok) throw new Error("Storage HTTP " + upRes.status);
 const publicUrl = ${SUPABASE_URL}/storage/v1/object/public/funclub_files/${safeName};
-// 2. Записываем карточку файла в таблицу PostgreSQL
 const dbRes = await fetch(${SUPABASE_URL}/rest/v1/files, {
-method: "POST",
-headers,
+method: "POST", headers: apiHeaders,
 body: JSON.stringify({
-title: title || file.name,
-category,
-description,
-filename: file.name,
-file_url: publicUrl,
-size_kb: sizeKb,
-downloads: 0
+title: title || file.name, category, description,
+filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0
 })
 });
-if (!dbRes.ok) throw new Error("DB error " + dbRes.status);
-statusEl.style.color = "#008833";
-statusEl.textContent = "Готово! Файл добавлен в базу 24/7!";
+if (!dbRes.ok) throw new Error("DB HTTP " + dbRes.status);
+st.style.color = "#008833";
+st.textContent = "Готово! Файл в базе 24/7!";
 document.getElementById("up-title").value = "";
 document.getElementById("up-desc").value = "";
 fileInput.value = "";
-setTimeout(() => switchTab("catalog"), 800);
+setTimeout(() => switchTab("catalog"), 700);
 } catch (e) {
-statusEl.style.color = "#cc0000";
-statusEl.textContent = "Ошибка загрузки: " + e.message;
+st.style.color = "#cc0000";
+st.textContent = "Ошибка: " + e.message;
 } finally {
 btn.disabled = false;
 }
 }
-// Авто-обновление чата каждые 10 секунд, если открыта вкладка чата
 setInterval(() => {
-if (!document.getElementById("view-chat").classList.contains("hidden")) {
-loadChat();
-}
+if (!document.getElementById("view-chat").classList.contains("hidden")) loadChat();
 }, 10000);
-// Старт при открытии страницы
 loadFiles();
+
 </script>
 </body>
 </html>
-
-
