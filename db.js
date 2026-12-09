@@ -9,6 +9,11 @@ var currentUser = null;
 var pendingGuardUser = null;
 var currentRoom = "Общий зал";
 
+function getArrItem(arr, idx) {
+  if (!arr || idx < 0 || idx >= arr.length) return null;
+  return arr.slice(idx, idx + 1).pop();
+}
+
 function xhrApi(method, path, bodyObj, cb) {
   var xhr = null;
   if (window.XMLHttpRequest) {
@@ -74,7 +79,8 @@ function getCookie(name) {
   var prefix = name + "=";
   var parts = document.cookie.split(";");
   for (var i = 0; i < parts.length; i++) {
-    var c = parts[i].replace(/^\s+|\s+$/g, "");
+    var item = getArrItem(parts, i);
+    var c = String(item || "").replace(/^\s+|\s+$/g, "");
     if (c.indexOf(prefix) === 0) {
       return decodeURIComponent(c.substring(prefix.length));
     }
@@ -98,10 +104,12 @@ function attachUserToLinks() {
   var links = document.getElementsByTagName("a");
   var tag = "u=" + encodeURIComponent(currentUser.nick);
   for (var i = 0; i < links.length; i++) {
-    var href = links[i].getAttribute("href");
+    var linkEl = links.item(i);
+    if (!linkEl) continue;
+    var href = linkEl.getAttribute("href");
     if (!href || href.indexOf(".html") === -1 || href.indexOf("http") === 0) continue;
     if (href.indexOf("u=") === -1) {
-      links[i].setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + tag);
+      linkEl.setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + tag);
     }
   }
 }
@@ -119,18 +127,20 @@ function loadSession() {
 
   var search = window.location.search || "";
   var m = search.match(/[?&]u=([^&]+)/);
-  if ((!currentUser || !currentUser.nick) && m && m[1]) {
-    var urlNick = decodeURIComponent(m[1]);
+  var urlNickParam = getArrItem(m, 1);
+  if ((!currentUser || !currentUser.nick) && urlNickParam) {
+    var urlNick = decodeURIComponent(urlNickParam);
     currentUser = { nick: urlNick, email: "", guard_enabled: false };
     xhrApi("GET", "/rest/v1/profiles?username=eq." + encodeURIComponent(urlNick) + "&select=*", null, function(err, rows) {
       if (!err && rows && rows.length) {
+        var r = rows.shift();
         currentUser = {
-          id: rows[0].id,
-          nick: rows[0].username,
-          email: rows[0].email,
-          guard_enabled: Boolean(rows[0].guard_enabled),
-          guard_question: rows[0].guard_question || "",
-          guard_answer: rows[0].guard_answer || ""
+          id: r.id,
+          nick: r.username,
+          email: r.email,
+          guard_enabled: Boolean(r.guard_enabled),
+          guard_question: r.guard_question || "",
+          guard_answer: r.guard_answer || ""
         };
         saveSession();
         applyAuthUI();
@@ -196,8 +206,8 @@ function initFilesPage() {
 
     var counts = { GAME: 0, SOUND: 0, THEME: 0, VIDEO: 0, APP: 0 };
     for (var i = 0; i < data.length; i++) {
-      var c = data[i].category;
-      if (counts[c] !== undefined) counts[c]++;
+      var item = getArrItem(data, i);
+      if (item && counts[item.category] !== undefined) counts[item.category]++;
     }
     if (document.getElementById("cnt-GAME")) document.getElementById("cnt-GAME").innerHTML = counts.GAME;
     if (document.getElementById("cnt-SOUND")) document.getElementById("cnt-SOUND").innerHTML = counts.SOUND;
@@ -206,24 +216,28 @@ function initFilesPage() {
     if (document.getElementById("cnt-APP")) document.getElementById("cnt-APP").innerHTML = counts.APP;
 
     if (listBox && pageCat) {
-      var html = "";
+      listBox.innerHTML = "";
       var cnt = 0;
       for (var j = 0; j < data.length; j++) {
-        var f = data[j];
-        if (f.category !== pageCat) continue;
+        var f = getArrItem(data, j);
+        if (!f || f.category !== pageCat) continue;
         cnt++;
-        html += '<div class="file-card">';
-        html += '<div class="file-title">' + escHtml(f.title) + '</div>';
-        if (f.description) html += '<div class="file-desc">' + escHtml(f.description) + '</div>';
-        html += '<div class="file-meta">' + escHtml(f.filename) + ' • ' + f.size_kb + ' КБ • Скачано: ' + (f.downloads || 0) + '</div>';
+        var card = document.createElement("div");
+        card.className = "file-card";
+        var h = "<div class='file-title'>" + escHtml(f.title) + "</div>";
+        if (f.description) h += "<div class='file-desc'>" + escHtml(f.description) + "</div>";
+        h += "<div class='file-meta'>" + escHtml(f.filename) + " • " + f.size_kb + " КБ • Скачано: " + (f.downloads || 0) + "</div>";
         if (f.filename && f.filename.toLowerCase().indexOf(".jar") !== -1) {
           var jadName = f.filename.replace(/\.jar$/i, ".jad");
-          html += '<a class="btn-s btn-green" href="' + makeJadUri(f) + '" download="' + escHtml(jadName) + '">Уст. (.JAD)</a> ';
+          h += "<a class='btn-s btn-green' href='" + makeJadUri(f) + "' download='" + escHtml(jadName) + "'>Уст. (.JAD)</a> ";
         }
-        html += '<a class="btn-s btn-blue" href="' + f.file_url + '" target="_blank" onclick="incDownload(' + f.id + ',' + (f.downloads || 0) + ')">Скачать</a>';
-        html += '</div>';
+        h += "<a class='btn-s btn-blue' href='" + f.file_url + "' target='_blank' onclick='incDownload(" + f.id + "," + (f.downloads || 0) + ")'>Скачать</a>";
+        card.innerHTML = h;
+        listBox.appendChild(card);
       }
-      listBox.innerHTML = cnt ? html : '<div class="box-panel">В этой категории пока пусто.</div>';
+      if (!cnt) {
+        listBox.innerHTML = '<div class="box-panel">В этой категории пока пусто.</div>';
+      }
     }
   });
 }
@@ -249,16 +263,14 @@ function incDownload(id, cur) {
 /* === ВХОД, РЕГИСТРАЦИЯ И FUN GUARD === */
 function toggleRegGuard() {
   var chk = document.getElementById("reg-guard-chk");
-  var box = document.getElementById("reg-guard-fields");
-  if (chk && box) box.style.display = chk.checked ? "block" : "none";
+var box = document.getElementById("reg-guard-fields");
+if (chk && box) box.style.display = chk.checked ? "block" : "none";
 }
-
 function validatePassword(pass) {
-  if (pass.length < 8) return "Пароль должен быть не короче 8 символов!";
-  if (!/^[A-Za-z0-9]+$/.test(pass)) return "Только латинские буквы и цифры!";
-  return "";
+if (pass.length < 8) return "Пароль должен быть не короче 8 символов!";
+if (!/^[A-Za-z0-9]+$/.test(pass)) return "Только латинские буквы и цифры!";
+return "";
 }
-
 function doRegister() {
 var nick = document.getElementById("reg-nick").value.replace(/^\s+|\s+$/g, "");
 var email = document.getElementById("reg-email").value.replace(/^\s+|\s+$/g, "").toLowerCase();
@@ -304,7 +316,7 @@ if (!nick || !pass) { st.style.color = "#cc0000"; st.innerHTML = "Введите
 st.style.color = "#0c4da2"; st.innerHTML = "Проверка...";
 xhrApi("GET", "/rest/v1/profiles?username=eq." + encodeURIComponent(nick) + "&select=*", null, function(err, profs) {
 if (err || !profs || !profs.length) { st.style.color = "#cc0000"; st.innerHTML = "Ник не найден!"; return; }
-var row = profs[0];
+var row = profs.shift();
 if (row.password !== pass) { st.style.color = "#cc0000"; st.innerHTML = "Неверный пароль!"; return; }
 if (row.guard_enabled && row.guard_question) {
 pendingGuardUser = row;
@@ -407,11 +419,15 @@ if (!box) return;
 xhrApi("GET", "/rest/v1/chat?room=eq." + encodeURIComponent(currentRoom) + "&select=*&order=id.desc&limit=25", null, function(err, msgs) {
 if (err || !msgs) { box.innerHTML = "Ошибка чата."; return; }
 if (!msgs.length) { box.innerHTML = "В комнате пока тихо."; return; }
-var h = "";
+box.innerHTML = "";
 for (var i = 0; i < msgs.length; i++) {
-h += '' + escHtml(msgs[i].nick) + ': ' + escHtml(msgs[i].msg) + '';
+var m = getArrItem(msgs, i);
+if (!m) continue;
+var line = document.createElement("div");
+line.className = "chat-line";
+line.innerHTML = "" + escHtml(m.nick) + ": " + escHtml(m.msg);
+box.appendChild(line);
 }
-box.innerHTML = h;
 });
 }
 function sendChat() {
@@ -445,14 +461,18 @@ badge.style.display = "inline-block";
 }
 if (!listBox) return;
 if (!invs.length) { listBox.innerHTML = 'Нет новых уведомлений.'; return; }
-var h = "";
+listBox.innerHTML = "";
 var uParam = (currentUser && currentUser.nick) ? ("?u=" + encodeURIComponent(currentUser.nick)) : "";
 for (var i = 0; i < invs.length; i++) {
-h += 'Приглашение для: ' + escHtml(invs[i].to_nick) + '';
-h += 'От ' + escHtml(invs[i].from_nick) + ' в «' + escHtml(invs[i].room_name) + '»';
-h += 'Перейти в чат';
+var inv = getArrItem(invs, i);
+if (!inv) continue;
+var card = document.createElement("div");
+card.className = "file-card";
+card.innerHTML = "Приглашение для: " + escHtml(inv.to_nick) + "" +
+"От " + escHtml(inv.from_nick) + " в «" + escHtml(inv.room_name) + "»" +
+"Перейти в чат";
+listBox.appendChild(card);
 }
-listBox.innerHTML = h;
 });
 }
 function uploadFile() {
@@ -464,7 +484,7 @@ var pass = document.getElementById("up-pass").value;
 var st = document.getElementById("up-status");
 if (pass !== ADMIN_PASS) { st.style.color = "#cc0000"; st.innerHTML = "Неверный пароль (2222)!"; return; }
 if (!fileInput.files || !fileInput.files.length) { st.style.color = "#cc0000"; st.innerHTML = "Выберите файл!"; return; }
-var file = fileInput.files[0];
+var file = fileInput.files.item(0);
 var safeName = (new Date().getTime()) + "" + file.name.replace(/[^A-Za-z0-9.-]/g, "_");
 var sizeKb = Math.max(1, Math.round(file.size / 1024));
 st.style.color = "#0c4da2"; st.innerHTML = "Загрузка...";
