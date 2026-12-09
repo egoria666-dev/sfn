@@ -252,7 +252,6 @@ function cancelFunGuardLogin() {
   document.getElementById("login-step-1").classList.remove("hidden");
   document.getElementById("login-status").textContent = "";
 }
-
 function finishLoginSuccess(userRow) {
   var st = document.getElementById("login-status");
   currentUser = {
@@ -339,6 +338,7 @@ function doLogout() {
   applyAuthUI();
   openMainTab("files");
 }
+
 function handleBackKey() {
   if (!document.getElementById("category-view").classList.contains("hidden")) {
     backToBookmarks();
@@ -421,7 +421,6 @@ function renderCategoryFiles() {
     })(list.at(i));
   }
 }
-
 function downloadRealFile(item) {
   fetch(SUPABASE_URL + "/rest/v1/files?id=eq." + item.id, {
     method: "PATCH", headers: apiHeaders,
@@ -597,45 +596,51 @@ async function uploadFile() {
   var file = fileInput.files.item(0);
   var safeName = Date.now() + "_" + file.name.replace(/[^A-Za-z0-9._-]/g, "_");
   var sizeKb = Math.max(1, Math.round(file.size / 1024));
-btn.disabled = true;
-st.style.color = "#0c4da2";
-st.textContent = "Загружаем в зону обмена...";
-try {
-var upRes = await fetch(SUPABASE_URL + "/storage/v1/object/funclub_files/" + safeName, {
-method: "POST",
-headers: { "apikey": SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
-body: file
-});
-if (!upRes.ok) throw new Error("Storage HTTP " + upRes.status);
-var publicUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
-var dbRes = await fetch(SUPABASE_URL + "/rest/v1/files", {
-method: "POST", headers: apiHeaders,
-body: JSON.stringify({
-title: title || file.name, category: category, description: description,
-filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0
-})
-});
-if (!dbRes.ok) throw new Error("DB HTTP " + dbRes.status);
-st.style.color = "#008833";
-st.textContent = "Файл добавлен в зону обмена!";
-document.getElementById("up-title").value = "";
-document.getElementById("up-desc").value = "";
-fileInput.value = "";
-setTimeout(function() { openMainTab("files"); }, 700);
-} catch (e) {
-st.style.color = "#cc0000";
-st.textContent = "Ошибка: " + e.message;
-} finally {
-btn.disabled = false;
+
+  btn.disabled = true;
+  st.style.color = "#0c4da2";
+  st.textContent = "Загружаем в зону обмена...";
+
+  try {
+    var upRes = await fetch(SUPABASE_URL + "/storage/v1/object/funclub_files/" + safeName, {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
+      body: file
+    });
+    if (!upRes.ok) throw new Error("Storage HTTP " + upRes.status);
+
+    var publicUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
+    var dbRes = await fetch(SUPABASE_URL + "/rest/v1/files", {
+      method: "POST", headers: apiHeaders,
+      body: JSON.stringify({
+        title: title || file.name, category: category, description: description,
+        filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0
+      })
+    });
+    if (!dbRes.ok) throw new Error("DB HTTP " + dbRes.status);
+
+    st.style.color = "#008833";
+    st.textContent = "Файл добавлен в зону обмена!";
+    document.getElementById("up-title").value = "";
+    document.getElementById("up-desc").value = "";
+    fileInput.value = "";
+    setTimeout(function() { openMainTab("files"); }, 700);
+  } catch (e) {
+    st.style.color = "#cc0000";
+    st.textContent = "Ошибка: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
 }
-}
+
 setInterval(function() {
-if (!document.getElementById("sec-chat").classList.contains("hidden") &&
-!document.getElementById("active-room-view").classList.contains("hidden")) {
-loadRoomChat();
-}
-loadInvites();
+  if (!document.getElementById("sec-chat").classList.contains("hidden") &&
+      !document.getElementById("active-room-view").classList.contains("hidden")) {
+    loadRoomChat();
+  }
+  loadInvites();
 }, 10000);
+
 loadSession();
 loadFiles();
 loadInvites();
