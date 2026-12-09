@@ -9,6 +9,7 @@ var allFiles = new Array();
 var currentCategory = "GAME";
 var currentRoom = "Общий зал";
 var currentUser = null;
+var pendingGuardUser = null;
 
 var apiHeaders = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
 
@@ -59,6 +60,10 @@ function applyAuthUI() {
     document.getElementById("chat-my-nick").textContent = currentUser.nick;
     document.getElementById("acc-nick-val").textContent = currentUser.nick;
     document.getElementById("acc-email-val").textContent = currentUser.email;
+    var gs = document.getElementById("acc-guard-state");
+    gs.textContent = currentUser.guard_enabled ? "ВКЛЮЧЕНА 🛡️" : "Выключена";
+    gs.style.color = currentUser.guard_enabled ? "#008833" : "#cc0000";
+    document.getElementById("acc-guard-q").value = currentUser.guard_question || "";
   }
 }
 
@@ -89,6 +94,12 @@ function openMainTab(tab) {
 function showAuthMode(mode) {
   document.getElementById("auth-login-box").classList.toggle("hidden", mode !== "login");
   document.getElementById("auth-reg-box").classList.toggle("hidden", mode !== "register");
+  cancelFunGuardLogin();
+}
+
+function toggleRegGuard() {
+  var checked = document.getElementById("reg-guard-chk").checked;
+  document.getElementById("reg-guard-fields").classList.toggle("hidden", !checked);
 }
 
 function validatePassword(pass) {
@@ -96,11 +107,13 @@ function validatePassword(pass) {
   if (!/^[A-Za-z0-9]+$/.test(pass)) return "Пароль должен состоять только из латинских букв и цифр!";
   return "";
 }
-
 async function doRegister() {
   var nick = document.getElementById("reg-nick").value.trim();
   var email = document.getElementById("reg-email").value.trim().toLowerCase();
   var pass = document.getElementById("reg-pass").value;
+  var guardEnabled = document.getElementById("reg-guard-chk").checked;
+  var guardQ = document.getElementById("reg-guard-q").value.trim();
+  var guardA = document.getElementById("reg-guard-a").value.trim();
   var st = document.getElementById("reg-status");
   var btn = document.getElementById("btn-do-reg");
 
@@ -108,6 +121,12 @@ async function doRegister() {
   if (!email || email.indexOf("@") === -1) { st.style.color = "#cc0000"; st.textContent = "Введите корректную электронную почту!"; return; }
   var passErr = validatePassword(pass);
   if (passErr) { st.style.color = "#cc0000"; st.textContent = passErr; return; }
+
+  if (guardEnabled && (!guardQ || !guardA)) {
+    st.style.color = "#cc0000";
+    st.textContent = "Для Fun Guard заполните и вопрос, и ответ!";
+    return;
+  }
 
   btn.disabled = true;
   st.style.color = "#0c4da2";
@@ -133,14 +152,31 @@ async function doRegister() {
     }
 
     var userId = makeUUID();
+    var payload = {
+      id: userId,
+      username: nick,
+      email: email,
+      password: pass,
+      guard_enabled: guardEnabled,
+      guard_question: guardEnabled ? guardQ : "",
+      guard_answer: guardEnabled ? guardA : ""
+    };
+
     var insRes = await fetch(SUPABASE_URL + "/rest/v1/profiles", {
       method: "POST",
       headers: apiHeaders,
-      body: JSON.stringify({ id: userId, username: nick, email: email, password: pass })
+      body: JSON.stringify(payload)
     });
     if (!insRes.ok) throw new Error("Ошибка сохранения профиля в базу!");
 
-    currentUser = { id: userId, nick: nick, email: email };
+    currentUser = {
+      id: userId,
+      nick: nick,
+      email: email,
+      guard_enabled: guardEnabled,
+      guard_question: guardEnabled ? guardQ : "",
+      guard_answer: guardEnabled ? guardA : ""
+    };
     localStorage.setItem("funclub_user", JSON.stringify(currentUser));
     applyAuthUI();
 
@@ -154,13 +190,14 @@ async function doRegister() {
     btn.disabled = false;
   }
 }
+
 async function doLogin() {
   var nick = document.getElementById("login-nick").value.trim();
   var pass = document.getElementById("login-pass").value;
   var st = document.getElementById("login-status");
   var btn = document.getElementById("btn-do-login");
 
-  if (!nick || !pass) { st.textContent = "Введите логин (ник) и пароль!"; return; }
+  if (!nick || !pass) { st.style.color = "#cc0000"; st.textContent = "Введите логин (ник) и пароль!"; return; }
   btn.disabled = true;
   st.style.color = "#0c4da2";
   st.textContent = "Проверяем логин и пароль...";
@@ -176,18 +213,100 @@ async function doLogin() {
       throw new Error("Неверный пароль! (Помните: password123 и PASSword123 — разные пароли)");
     }
 
-    currentUser = { id: userRow.id, nick: userRow.username, email: userRow.email };
-    localStorage.setItem("funclub_user", JSON.stringify(currentUser));
-    applyAuthUI();
-    st.style.color = "#008833";
-    st.textContent = "Добро пожаловать, " + currentUser.nick + "!";
-    document.getElementById("login-pass").value = "";
-    setTimeout(function() { openMainTab("files"); }, 500);
+    if (userRow.guard_enabled && userRow.guard_question) {
+      pendingGuardUser = userRow;
+      document.getElementById("login-step-1").classList.add("hidden");
+      document.getElementById("login-guard-step").classList.remove("hidden");
+      document.getElementById("login-guard-q").textContent = userRow.guard_question;
+      document.getElementById("login-guard-a").value = "";
+      st.textContent = "";
+      btn.disabled = false;
+      return;
+    }
+
+    finishLoginSuccess(userRow);
   } catch (e) {
     st.style.color = "#cc0000";
     st.textContent = e.message;
   } finally {
     btn.disabled = false;
+  }
+}
+
+function verifyFunGuardLogin() {
+  var ans = document.getElementById("login-guard-a").value.trim();
+  var st = document.getElementById("login-status");
+  if (!pendingGuardUser) return;
+
+  if (ans.toLowerCase() !== String(pendingGuardUser.guard_answer || "").trim().toLowerCase()) {
+    st.style.color = "#cc0000";
+    st.textContent = "Неверно!";
+    return;
+  }
+  finishLoginSuccess(pendingGuardUser);
+}
+
+function cancelFunGuardLogin() {
+  pendingGuardUser = null;
+  document.getElementById("login-guard-step").classList.add("hidden");
+  document.getElementById("login-step-1").classList.remove("hidden");
+  document.getElementById("login-status").textContent = "";
+}
+
+function finishLoginSuccess(userRow) {
+  var st = document.getElementById("login-status");
+  currentUser = {
+    id: userRow.id,
+    nick: userRow.username,
+    email: userRow.email,
+    guard_enabled: Boolean(userRow.guard_enabled),
+    guard_question: userRow.guard_question || "",
+    guard_answer: userRow.guard_answer || ""
+  };
+  pendingGuardUser = null;
+  localStorage.setItem("funclub_user", JSON.stringify(currentUser));
+  applyAuthUI();
+  st.style.color = "#008833";
+  st.textContent = "Добро пожаловать, " + currentUser.nick + "!";
+  document.getElementById("login-pass").value = "";
+  cancelFunGuardLogin();
+  setTimeout(function() { openMainTab("files"); }, 400);
+}
+
+async function saveAccountGuard(enable) {
+  var st = document.getElementById("acc-status");
+  if (!currentUser || !currentUser.id) return;
+  var q = document.getElementById("acc-guard-q").value.trim();
+  var a = document.getElementById("acc-guard-a").value.trim();
+
+  if (enable && (!q || !a)) {
+    st.style.color = "#cc0000";
+    st.textContent = "Введите вопрос и ответ для включения Fun Guard!";
+    return;
+  }
+  try {
+    var patchBody = {
+      guard_enabled: enable,
+      guard_question: enable ? q : "",
+      guard_answer: enable ? a : ""
+    };
+    var res = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(currentUser.id), {
+      method: "PATCH",
+      headers: apiHeaders,
+      body: JSON.stringify(patchBody)
+    });
+    if (!res.ok) throw new Error("Ошибка сохранения Fun Guard");
+    currentUser.guard_enabled = enable;
+    currentUser.guard_question = patchBody.guard_question;
+    currentUser.guard_answer = patchBody.guard_answer;
+    localStorage.setItem("funclub_user", JSON.stringify(currentUser));
+    applyAuthUI();
+    document.getElementById("acc-guard-a").value = "";
+    st.style.color = "#008833";
+    st.textContent = enable ? "Защита Fun Guard включена!" : "Защита Fun Guard отключена.";
+  } catch (e) {
+    st.style.color = "#cc0000";
+    st.textContent = e.message;
   }
 }
 
@@ -220,7 +339,6 @@ function doLogout() {
   applyAuthUI();
   openMainTab("files");
 }
-
 function handleBackKey() {
   if (!document.getElementById("category-view").classList.contains("hidden")) {
     backToBookmarks();
@@ -330,6 +448,7 @@ function downloadJad(item) {
   a.download = item.filename.replace(/\.jar$/i, ".jad");
   a.click();
 }
+
 function enterRoom(roomName) {
   currentRoom = roomName;
   document.getElementById("rooms-menu").classList.add("hidden");
@@ -478,51 +597,45 @@ async function uploadFile() {
   var file = fileInput.files.item(0);
   var safeName = Date.now() + "_" + file.name.replace(/[^A-Za-z0-9._-]/g, "_");
   var sizeKb = Math.max(1, Math.round(file.size / 1024));
-
-  btn.disabled = true;
-  st.style.color = "#0c4da2";
-  st.textContent = "Загружаем в зону обмена...";
-
-  try {
-    var upRes = await fetch(SUPABASE_URL + "/storage/v1/object/funclub_files/" + safeName, {
-      method: "POST",
-      headers: { "apikey": SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
-      body: file
-    });
-    if (!upRes.ok) throw new Error("Storage HTTP " + upRes.status);
-
-    var publicUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
-    var dbRes = await fetch(SUPABASE_URL + "/rest/v1/files", {
-      method: "POST", headers: apiHeaders,
-      body: JSON.stringify({
-        title: title || file.name, category: category, description: description,
-        filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0
-      })
-    });
-    if (!dbRes.ok) throw new Error("DB HTTP " + dbRes.status);
-
-    st.style.color = "#008833";
-    st.textContent = "Файл добавлен в зону обмена!";
-    document.getElementById("up-title").value = "";
-    document.getElementById("up-desc").value = "";
-    fileInput.value = "";
-    setTimeout(function() { openMainTab("files"); }, 700);
-  } catch (e) {
-    st.style.color = "#cc0000";
-    st.textContent = "Ошибка: " + e.message;
-  } finally {
-    btn.disabled = false;
-  }
+btn.disabled = true;
+st.style.color = "#0c4da2";
+st.textContent = "Загружаем в зону обмена...";
+try {
+var upRes = await fetch(SUPABASE_URL + "/storage/v1/object/funclub_files/" + safeName, {
+method: "POST",
+headers: { "apikey": SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
+body: file
+});
+if (!upRes.ok) throw new Error("Storage HTTP " + upRes.status);
+var publicUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
+var dbRes = await fetch(SUPABASE_URL + "/rest/v1/files", {
+method: "POST", headers: apiHeaders,
+body: JSON.stringify({
+title: title || file.name, category: category, description: description,
+filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0
+})
+});
+if (!dbRes.ok) throw new Error("DB HTTP " + dbRes.status);
+st.style.color = "#008833";
+st.textContent = "Файл добавлен в зону обмена!";
+document.getElementById("up-title").value = "";
+document.getElementById("up-desc").value = "";
+fileInput.value = "";
+setTimeout(function() { openMainTab("files"); }, 700);
+} catch (e) {
+st.style.color = "#cc0000";
+st.textContent = "Ошибка: " + e.message;
+} finally {
+btn.disabled = false;
 }
-
+}
 setInterval(function() {
-  if (!document.getElementById("sec-chat").classList.contains("hidden") &&
-      !document.getElementById("active-room-view").classList.contains("hidden")) {
-    loadRoomChat();
-  }
-  loadInvites();
+if (!document.getElementById("sec-chat").classList.contains("hidden") &&
+!document.getElementById("active-room-view").classList.contains("hidden")) {
+loadRoomChat();
+}
+loadInvites();
 }, 10000);
-
 loadSession();
 loadFiles();
 loadInvites();
