@@ -259,14 +259,18 @@
       <div style="margin-bottom:8px;">Защита Fun Guard: <b id="acc-guard-state"></b></div>
 
       <div class="guard-box">
-        <div style="font-weight:bold;color:#0c4da2;margin-bottom:4px;">🛡️ Настройка Fun Guard</div>
-        <label>Секретный вопрос:</label>
-        <input type="text" id="acc-guard-q" maxlength="80" placeholder="Например: Любимая игра?" />
-        <label>Секретный ответ:</label>
-        <input type="text" id="acc-guard-a" maxlength="40" placeholder="Ответ" />
-        <button class="btn-s btn-green" style="width:100%;margin-bottom:4px;" onclick="saveAccountGuard(true)">Включить / Обновить Fun Guard</button>
-        <button class="btn-s btn-orange" style="width:100%;" onclick="saveAccountGuard(false)">Отключить Fun Guard</button>
-      </div>
+  <div style="display:flex;align-items:center;gap:6px;cursor:pointer;" onclick="var c=document.getElementById('reg-guard-chk');c.checked=!c.checked;toggleRegGuard();">
+    <input type="checkbox" id="reg-guard-chk" style="width:auto;margin:0;" onclick="event.stopPropagation();toggleRegGuard();" />
+    <b>🛡️ Поставить защиту Fun Guard</b>
+  </div>
+  <div id="reg-guard-fields" class="hidden" style="margin-top:6px;">
+    <label>Секретный вопрос:</label>
+    <input type="text" id="reg-guard-q" maxlength="80" placeholder="Например: Мой первый телефон?" />
+    <label>Секретный ответ (один):</label>
+    <input type="text" id="reg-guard-a" maxlength="40" placeholder="Например: E2222" />
+  </div>
+</div>
+
 
       <label>Сменить пароль (мин. 8 латинских символов):</label>
       <input type="password" id="acc-new-pass" placeholder="Новый пароль" />
