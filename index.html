@@ -116,31 +116,41 @@
   <div class="footer">Samsung Fun Club • PostgreSQL + Storage 24/7</div>
 </div>
 <script>
-  const SUPABASE_URL = "https://supabase.co";
-  const SUPABASE_KEY = "sb_publishable_nCG5Ta6J74-M_yoUe4sMcw_2wNsoHVz";
-  const ADMIN_PASS = "2222";
-  let currentFilter = "ALL";
-  let allFiles = [];
-  const apiHeaders = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
+  var SUPABASE_URL = "https://supabase.co";
+  var SUPABASE_KEY = "sb_publishable_nCG5Ta6J74-M_yoUe4sMcw_2wNsoHVz";
+  var ADMIN_PASS = "2222";
+  var currentFilter = "ALL";
+  var allFiles = [];
+  var apiHeaders = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
 
-  function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
 
   function switchTab(tab) {
-    ["catalog","chat","upload"].forEach(t => {
+    var tabs = ["catalog", "chat", "upload"];
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
       document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
       document.getElementById("tab-" + t).classList.toggle("active", t === tab);
-    });
+    }
     if (tab === "catalog") loadFiles();
     if (tab === "chat") loadChat();
   }
 
-  function setFilter(cat) { currentFilter = cat; renderFiles(); }
+  function setFilter(cat) {
+    currentFilter = cat;
+    renderFiles();
+  }
 
   async function loadFiles() {
-    const st = document.getElementById("db-status");
-    const box = document.getElementById("files-container");
+    var st = document.getElementById("db-status");
+    var box = document.getElementById("files-container");
     try {
-      const res = await fetch(SUPABASE_URL + "/rest/v1/files?select=*&order=id.desc", { headers: apiHeaders });
+      var res = await fetch(SUPABASE_URL + "/rest/v1/files?select=*&order=id.desc", { headers: apiHeaders });
       if (!res.ok) throw new Error("HTTP " + res.status);
       allFiles = await res.json();
       st.textContent = "PostgreSQL (24/7)";
@@ -149,37 +159,53 @@
     } catch (e) {
       st.textContent = "ошибка";
       st.style.color = "#cc0000";
-      box.innerHTML = '<div class="form-box" style="color:#cc0000;">Ошибка: ' + esc(e.message) + '</div>';
+      box.innerHTML = "";
+      var errBox = el("div", "form-box", "Ошибка подключения: " + e.message);
+      errBox.style.color = "#cc0000";
+      box.appendChild(errBox);
     }
   }
 
   function renderFiles() {
-    const box = document.getElementById("files-container");
-    const list = currentFilter === "ALL" ? allFiles : allFiles.filter(f => f.category === currentFilter);
+    var box = document.getElementById("files-container");
+    box.innerHTML = "";
+    var list = currentFilter === "ALL" ? allFiles : allFiles.filter(function(f) { return f.category === currentFilter; });
     if (!list.length) {
-      box.innerHTML = '<div class="form-box">База подключена! Пока пусто — нажми <b>Загрузить</b> сверху (пароль 2222) и добавь первый файл!</div>';
+      box.appendChild(el("div", "form-box", "База подключена! Пока пусто — нажми Загрузить сверху (пароль 2222) и добавь первый файл!"));
       return;
     }
-    box.innerHTML = list.map(f => {
-      const isJar = f.filename.toLowerCase().endsWith(".jar");
-      const jadBtn = isJar ? '<button class="btn btn-jad" onclick="downloadJad(' + f.id + ')">.JAD</button>' : "";
-return '' + esc(f.category) + '' + esc(f.title) + '' + esc(f.description || "") + 'Файл: ' + esc(f.filename) + ' (' + f.size_kb + ' КБ) • Скачано: ' + f.downloads + '' + jadBtn + 'Скачать';
-}).join("");
+    for (var i = 0; i < list.length; i++) {
+      (function(f) {
+        var card = el("div", "card");
+        card.appendChild(el("div", "cat-icon ic-" + f.category, f.category));
+        var body = el("div", "card-body");
+body.appendChild(el("div", "card-title", f.title));
+if (f.description) body.appendChild(el("div", "card-desc", f.description));
+body.appendChild(el("div", "card-meta", "Файл: " + f.filename + " (" + f.size_kb + " КБ) • Скачано: " + f.downloads));
+if (f.filename.toLowerCase().slice(-4) === ".jar") {
+var jadBtn = el("button", "btn btn-jad", ".JAD");
+jadBtn.onclick = function() { downloadJad(f); };
+body.appendChild(jadBtn);
 }
-async function downloadRealFile(id) {
-const item = allFiles.find(x => x.id === id);
-if (!item) return;
-fetch(SUPABASE_URL + "/rest/v1/files?id=eq." + id, {
-method: "PATCH", headers: apiHeaders,
+var dlBtn = el("button", "btn btn-dl", "Скачать");
+dlBtn.onclick = function() { downloadRealFile(f); };
+body.appendChild(dlBtn);
+card.appendChild(body);
+box.appendChild(card);
+})(list[i]);
+}
+}
+function downloadRealFile(item) {
+fetch(SUPABASE_URL + "/rest/v1/files?id=eq." + item.id, {
+method: "PATCH",
+headers: apiHeaders,
 body: JSON.stringify({ downloads: (item.downloads || 0) + 1 })
-}).then(() => loadFiles());
+}).then(function() { loadFiles(); });
 window.open(item.file_url, "_blank");
 }
-function downloadJad(id) {
-const item = allFiles.find(x => x.id === id);
-if (!item) return;
-const appName = item.title.replace(/[^\w\s.-]/g, "").trim() || "JavaApp";
-const jad = [
+function downloadJad(item) {
+var appName = item.title.replace(/[^\w\s.-]/g, "").trim() || "JavaApp";
+var jad = [
 "MIDlet-1: " + appName + ", , Main",
 "MIDlet-Jar-Size: " + (item.size_kb * 1024),
 "MIDlet-Jar-URL: " + item.file_url,
@@ -190,67 +216,90 @@ const jad = [
 "MicroEdition-Profile: MIDP-2.0",
 "MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write"
 ].join("\r\n");
-const a = document.createElement("a");
+var a = document.createElement("a");
 a.href = URL.createObjectURL(new Blob([jad], { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" }));
 a.download = item.filename.replace(/.jar$/i, ".jad");
 a.click();
 }
 async function loadChat() {
-const box = document.getElementById("chat-container");
+var box = document.getElementById("chat-container");
 try {
-const res = await fetch(SUPABASE_URL + "/rest/v1/chat?select=*&order=id.desc&limit=30", { headers: apiHeaders });
+var res = await fetch(SUPABASE_URL + "/rest/v1/chat?select=*&order=id.desc&limit=30", { headers: apiHeaders });
 if (!res.ok) throw new Error("HTTP " + res.status);
-const msgs = await res.json();
-if (!msgs.length) { box.innerHTML = "Сообщений пока нет. Напиши первым!"; return; }
-box.innerHTML = msgs.map(m => {
-const d = new Date(m.created_at);
-const t = isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-return '[' + t + '] ' + esc(m.nick) + ': ' + esc(m.msg) + '';
-}).join("");
-} catch (e) { box.innerHTML = "Ошибка чата: " + esc(e.message); }
+var msgs = await res.json();
+box.innerHTML = "";
+if (!msgs.length) {
+box.textContent = "Сообщений пока нет. Напиши первым!";
+return;
+}
+for (var i = 0; i < msgs.length; i++) {
+var m = msgs[i];
+var d = new Date(m.created_at);
+var t = isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+var row = el("div", "chat-item");
+row.appendChild(el("span", "c-time", "[" + t + "] "));
+row.appendChild(el("span", "c-nick", m.nick + ": "));
+row.appendChild(document.createTextNode(m.msg));
+box.appendChild(row);
+}
+} catch (e) {
+box.textContent = "Ошибка чата: " + e.message;
+}
 }
 async function sendChat() {
-const nick = document.getElementById("chat-nick").value.trim() || "Аноним_E2222";
-const msgEl = document.getElementById("chat-msg");
-const msg = msgEl.value.trim();
+var nick = document.getElementById("chat-nick").value.trim() || "Аноним_E2222";
+var msgEl = document.getElementById("chat-msg");
+var msg = msgEl.value.trim();
 if (!msg) return;
 msgEl.value = "";
 try {
-const res = await fetch(SUPABASE_URL + "/rest/v1/chat", {
-method: "POST", headers: apiHeaders,
+var res = await fetch(SUPABASE_URL + "/rest/v1/chat", {
+method: "POST",
+headers: apiHeaders,
 body: JSON.stringify({ nick: nick.slice(0, 18), msg: msg.slice(0, 180) })
 });
 if (!res.ok) throw new Error("HTTP " + res.status);
 loadChat();
-} catch (e) { alert("Ошибка отправки: " + e.message); }
+} catch (e) {
+alert("Ошибка отправки: " + e.message);
+}
 }
 async function uploadFile() {
-const title = document.getElementById("up-title").value.trim();
-const category = document.getElementById("up-cat").value;
-const description = document.getElementById("up-desc").value.trim();
-const fileInput = document.getElementById("up-file");
-const pass = document.getElementById("up-pass").value;
-const st = document.getElementById("up-status");
-const btn = document.getElementById("up-btn");
-if (pass !== ADMIN_PASS) { st.style.color="#cc0000"; st.textContent="Неверный пароль (нужен 2222)!"; return; }
-if (!fileInput.files.length) { st.style.color="#cc0000"; st.textContent="Выбери файл!"; return; }
-const file = fileInput.files[0];
-const safeName = Date.now() + "" + file.name.replace(/[^A-Za-z0-9.-]/g, "_");
-const sizeKb = Math.max(1, Math.round(file.size / 1024));
+var title = document.getElementById("up-title").value.trim();
+var category = document.getElementById("up-cat").value;
+var description = document.getElementById("up-desc").value.trim();
+var fileInput = document.getElementById("up-file");
+var pass = document.getElementById("up-pass").value;
+var st = document.getElementById("up-status");
+var btn = document.getElementById("up-btn");
+if (pass !== ADMIN_PASS) { st.style.color = "#cc0000"; st.textContent = "Неверный пароль (нужен 2222)!"; return; }
+if (!fileInput.files.length) { st.style.color = "#cc0000"; st.textContent = "Выбери файл!"; return; }
+var file = fileInput.files[0];
+var safeName = Date.now() + "" + file.name.replace(/[^A-Za-z0-9.-]/g, "_");
+var sizeKb = Math.max(1, Math.round(file.size / 1024));
 btn.disabled = true;
 st.style.color = "#0055aa";
 st.textContent = "Загружаем в Supabase Storage...";
 try {
-const upRes = await fetch(SUPABASE_URL + "/storage/v1/object/funclub_files/" + safeName, {
+var upRes = await fetch(SUPABASE_URL + "/storage/v1/object/funclub_files/" + safeName, {
 method: "POST",
 headers: { "apikey": SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
 body: file
 });
 if (!upRes.ok) throw new Error("Storage HTTP " + upRes.status);
-const publicUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
-const dbRes = await fetch(SUPABASE_URL + "/rest/v1/files", {
-method: "POST", headers: apiHeaders,
-body: JSON.stringify({ title: title || file.name, category, description, filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0 })
+var publicUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
+var dbRes = await fetch(SUPABASE_URL + "/rest/v1/files", {
+method: "POST",
+headers: apiHeaders,
+body: JSON.stringify({
+title: title || file.name,
+category: category,
+description: description,
+filename: file.name,
+file_url: publicUrl,
+size_kb: sizeKb,
+downloads: 0
+})
 });
 if (!dbRes.ok) throw new Error("DB HTTP " + dbRes.status);
 st.style.color = "#008833";
@@ -258,13 +307,15 @@ st.textContent = "Готово! Файл в базе 24/7!";
 document.getElementById("up-title").value = "";
 document.getElementById("up-desc").value = "";
 fileInput.value = "";
-setTimeout(() => switchTab("catalog"), 700);
+setTimeout(function() { switchTab("catalog"); }, 700);
 } catch (e) {
 st.style.color = "#cc0000";
 st.textContent = "Ошибка: " + e.message;
-} finally { btn.disabled = false; }
+} finally {
+btn.disabled = false;
 }
-setInterval(() => {
+}
+setInterval(function() {
 if (!document.getElementById("view-chat").classList.contains("hidden")) loadChat();
 }, 10000);
 loadFiles();
