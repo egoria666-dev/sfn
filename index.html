@@ -262,8 +262,6 @@
   var currentCategory = "GAME";
   var currentRoom = "Общий зал";
   var currentUser = null;
-  var pendingRegEmail = "";
-  var pendingRegNick = "";
 
   var apiHeaders = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
 
@@ -393,56 +391,16 @@
         throw new Error(msg);
       }
 
-      pendingRegEmail = email;
-      pendingRegNick = nick;
-      document.getElementById("otp-verify-box").classList.remove("hidden");
-      st.style.color = "#008833";
-      st.textContent = "Код отправлен на " + email + "! Проверьте почту и введите код.";
-    } catch (e) {
-      st.style.color = "#cc0000";
-      st.textContent = e.message;
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
-  async function verifyEmailCode() {
-    var code = document.getElementById("reg-otp-code").value.trim();
-    var st = document.getElementById("reg-status");
-    var btn = document.getElementById("btn-verify-otp");
-
-    if (!code) { st.style.color = "#cc0000"; st.textContent = "Введите код из письма!"; return; }
-    btn.disabled = true;
-    st.style.color = "#0c4da2";
-    st.textContent = "Проверяем код...";
-
-    try {
-      var res = await fetch(SUPABASE_URL + "/auth/v1/verify", {
-        method: "POST",
-        headers: apiHeaders,
-        body: JSON.stringify({ email: pendingRegEmail, token: code, type: "signup" })
-      });
-      var data = await res.json();
-      if (!res.ok) throw new Error((data && (data.msg || data.error_description)) || "Неверный код подтверждения!");
-
-      var userId = (data.user && data.user.id) ? data.user.id : crypto.randomUUID();
+      var userId = (signData.user && signData.user.id) ? signData.user.id : crypto.randomUUID();
       await fetch(SUPABASE_URL + "/rest/v1/profiles", {
         method: "POST",
         headers: apiHeaders,
-        body: JSON.stringify({ id: userId, username: pendingRegNick, email: pendingRegEmail })
+        body: JSON.stringify({ id: userId, username: nick, email: email })
       });
 
-      currentUser = {
-        id: userId,
-        nick: pendingRegNick,
-        email: pendingRegEmail,
-        access_token: data.access_token || ""
-      };
-      localStorage.setItem("funclub_user", JSON.stringify(currentUser));
-      applyAuthUI();
       st.style.color = "#008833";
-      st.textContent = "Регистрация успешно завершена!";
-      setTimeout(function() { openMainTab("files"); }, 700);
+      st.textContent = "Письмо отправлено на " + email + "! Нажмите ссылку подтверждения в письме, а затем войдите во вкладке «Вход».";
+      document.getElementById("login-nick").value = nick;
     } catch (e) {
       st.style.color = "#cc0000";
       st.textContent = e.message;
@@ -477,6 +435,10 @@
       });
       var loginData = await loginRes.json();
       if (!loginRes.ok) {
+        var errMsg = (loginData && loginData.error_description) || "";
+        if (errMsg.toLowerCase().indexOf("email not confirmed") !== -1) {
+          throw new Error("Сначала подтвердите почту по ссылке из письма!");
+        }
         throw new Error("Неверный пароль! (Проверьте регистр букв)");
       }
 
@@ -506,35 +468,36 @@
     var err = validatePassword(newPass);
     if (err) { st.style.color = "#cc0000"; st.textContent = err; return; }
     if (!currentUser || !currentUser.access_token) {
-st.style.color = "#cc0000";
-st.textContent = "Перезайдите в аккаунт для смены пароля.";
-return;
-}
-try {
-var res = await fetch(SUPABASE_URL + "/auth/v1/user", {
-method: "PUT",
-headers: {
-"apikey": SUPABASE_KEY,
-"Authorization": "Bearer " + currentUser.access_token,
-"Content-Type": "application/json"
-},
-body: JSON.stringify({ password: newPass })
-});
-if (!res.ok) throw new Error("Не удалось обновить пароль");
-document.getElementById("acc-new-pass").value = "";
-st.style.color = "#008833";
-st.textContent = "Пароль успешно изменён!";
-} catch (e) {
-st.style.color = "#cc0000";
-st.textContent = e.message;
-}
-}
-function doLogout() {
-currentUser = null;
-localStorage.removeItem("funclub_user");
-applyAuthUI();
-openMainTab("files");
-}
+      st.style.color = "#cc0000";
+      st.textContent = "Перезайдите в аккаунт для смены пароля.";
+      return;
+    }
+    try {
+      var res = await fetch(SUPABASE_URL + "/auth/v1/user", {
+        method: "PUT",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + currentUser.access_token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ password: newPass })
+      });
+      if (!res.ok) throw new Error("Не удалось обновить пароль");
+      document.getElementById("acc-new-pass").value = "";
+      st.style.color = "#008833";
+      st.textContent = "Пароль успешно изменён!";
+    } catch (e) {
+      st.style.color = "#cc0000";
+      st.textContent = e.message;
+    }
+  }
+
+  function doLogout() {
+    currentUser = null;
+    localStorage.removeItem("funclub_user");
+    applyAuthUI();
+    openMainTab("files");
+  }
   function handleBackKey() {
     if (!document.getElementById("category-view").classList.contains("hidden")) {
       backToBookmarks();
@@ -833,6 +796,6 @@ loadInvites();
 loadSession();
 loadFiles();
 loadInvites();
-</script>
-</body>
+    </script>
+  </body>
 </html>
