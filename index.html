@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Samsung Fun Club</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff' stroke='%230c4da2' stroke-width='4'/%3E%3Ccircle cx='24' cy='15' r='6' fill='%23f58220'/%3E%3Cpath d='M18,24 L48,24 L48,34 L31,34 L31,42 L44,42 L44,51 L31,51 L31,58 L18,58 Z' fill='%23f58220'/%3E%3C/svg%3E" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c4da2'/%3E%3Ccircle cx='25' cy='15' r='6' fill='%23f58220'/%3E%3Cpath d='M19,24 L47,24 L47,33 L31,33 L31,41 L43,41 L43,49 L31,49 L31,57 L19,57 Z' fill='%23f58220'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c4da2'/%3E%3Ccircle cx='25' cy='15' r='6' fill='%23f58220'/%3E%3Cpath d='M19,24 L47,24 L47,33 L31,33 L31,41 L43,41 L43,49 L31,49 L31,57 L19,57 Z' fill='%23f58220'/%3E%3C/svg%3E" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: 8px; background: #1b2838; font-family: Tahoma, Arial, sans-serif; font-size: 12px; color: #111111; display: flex; justify-content: center; }
     .phone-screen { width: 100%; max-width: 340px; background: #e4e4e4; border: 3px solid #3a4a5e; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+    .logo-banner { background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%); text-align: center; padding: 6px 4px 2px 4px; border-bottom: 2px solid #0c4da2; }
+    .logo-svg { width: 195px; height: auto; display: inline-block; }
     .top-bar { background: linear-gradient(180deg, #b8c4d0 0%, #8a99ad 100%); border-bottom: 1px solid #5c6b7e; padding: 4px 8px; display: flex; align-items: center; justify-content: space-between; }
-    .brand-left { display: flex; align-items: center; gap: 6px; }
-    .f-badge { width: 26px; height: 26px; background: #ffffff; border: 1px solid #0c4da2; border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .header-title { font-size: 14px; font-weight: bold; color: #111111; text-shadow: 0 1px 0 #ffffff; }
+    .header-title { font-size: 13px; font-weight: bold; color: #111111; text-shadow: 0 1px 0 #ffffff; }
     .sys-icons { background: #d6dce2; border-bottom: 1px solid #aeb8c4; padding: 2px 8px; font-size: 11px; color: #222; display: flex; justify-content: space-between; align-items: center; }
     .main-tabs { display: flex; background: #6c7c90; border-bottom: 2px solid #0c4da2; }
     .main-tabs button { flex: 1; border: none; border-right: 1px solid #8a99ad; background: linear-gradient(180deg, #8898ac 0%, #5c6c80 100%); color: #ffffff; font-weight: bold; font-size: 11px; padding: 6px 2px; cursor: pointer; }
@@ -24,7 +25,7 @@
     .bm-row:hover, .bm-row.selected { background: linear-gradient(180deg, #3385e6 0%, #1056b8 100%); color: #ffffff; }
     .bm-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .bm-count { margin-left: auto; font-size: 11px; opacity: 0.85; }
-    .section-area { padding: 6px; background: #e4e4e4; min-height: 240px; }
+    .section-area { padding: 6px; background: #e4e4e4; min-height: 230px; }
     .back-strip { background: #cfd8e3; border: 1px solid #9aa8b8; padding: 4px 6px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #0c4da2; cursor: pointer; }
     .file-card { background: #ffffff; border: 1px solid #99aabb; padding: 6px; margin-bottom: 5px; }
     .file-title { font-weight: bold; color: #0c4da2; font-size: 12px; }
@@ -49,16 +50,21 @@
 </head>
 <body>
 <div class="phone-screen">
+  <div class="logo-banner">
+    <svg class="logo-svg" viewBox="0 0 260 115" xmlns="http://w3.org">
+      <text x="130" y="24" text-anchor="middle" font-family="Arial Black, Tahoma, sans-serif" font-weight="900" font-size="14" fill="#0c4da2" letter-spacing="1.5">SAMSUNG</text>
+      <path d="M35,38 L66,38 L66,48 L48,48 L48,58 L62,58 L62,68 L48,68 L48,88 L35,88 Z" fill="#f58220"/>
+      <circle cx="41" cy="31" r="5" fill="#f58220"/>
+      <path d="M73,44 L86,44 L86,68 C86,74 89,77 94,77 C99,77 102,74 102,68 L102,44 L115,44 L115,69 C115,82 106,89 94,89 C82,89 73,82 73,69 Z" fill="#b43e8f"/>
+      <circle cx="94" cy="54" r="4" fill="#b43e8f"/>
+      <path d="M123,44 L135,44 L151,68 L151,44 L163,44 L163,88 L151,88 L135,64 L135,88 L123,88 Z" fill="#0089cf"/>
+      <text x="172" y="85" font-family="Arial, Tahoma, sans-serif" font-weight="bold" font-size="28" fill="#58595b">Club</text>
+      <text x="130" y="106" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="11.5" fill="#333333">https://samsungmobile.com</text>
+    </svg>
+  </div>
+
   <div class="top-bar">
-    <div class="brand-left">
-      <div class="f-badge">
-        <svg width="20" height="20" viewBox="0 0 64 64">
-          <circle cx="24" cy="14" r="7" fill="#f58220"/>
-          <path d="M17,24 L50,24 L50,35 L31,35 L31,43 L45,43 L45,53 L31,53 L31,60 L17,60 Z" fill="#f58220"/>
-        </svg>
-      </div>
-      <span style="font-weight:bold;color:#0c4da2;font-size:12px;">Fun Club</span>
-    </div>
+    <span style="font-weight:bold;color:#0c4da2;font-size:11px;">GT-E2222 (220x176)</span>
     <div class="header-title" id="screen-title">Зона обмена</div>
   </div>
 
@@ -206,6 +212,26 @@
   var currentCategory = "GAME";
   var currentRoom = "Общий зал";
   var apiHeaders = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
+
+  function makeFavicon() {
+    var c = document.createElement("canvas");
+    c.width = 64; c.height = 64;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#0c4da2";
+    ctx.fillRect(0, 0, 64, 64);
+    ctx.fillStyle = "#f58220";
+    ctx.beginPath();
+    ctx.arc(24, 15, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(18, 25, 28, 9);
+    ctx.fillRect(18, 25, 11, 32);
+    ctx.fillRect(18, 39, 22, 8);
+    var links = document.querySelectorAll("link[rel*='icon']");
+    for (var i = 0; i < links.length; i++) {
+      links.at(i).href = c.toDataURL("image/png");
+    }
+  }
+  makeFavicon();
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -430,20 +456,19 @@
     if (!toNick) { alert("Введи ник друга!"); return; }
     try {
       var res = await fetch(SUPABASE_URL + "/rest/v1/invites", {
-        method: "POST", headers: apiHeaders,
-        body: JSON.stringify({ from_nick: fromNick.slice(0, 16), to_nick: toNick.slice(0, 16), room_name: currentRoom })
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      document.getElementById("inv-to-nick").value = "";
-      document.getElementById("invite-box").classList.add("hidden");
-      alert("Приглашение для " + toNick + " отправлено во вкладку Уведомления!");
-      loadInvites();
-    } catch (e) {
-      alert("Ошибка приглашения: " + e.message);
-    }
-  }
-
-  async function loadInvites() {
+method: "POST", headers: apiHeaders,
+body: JSON.stringify({ from_nick: fromNick.slice(0, 16), to_nick: toNick.slice(0, 16), room_name: currentRoom })
+});
+if (!res.ok) throw new Error("HTTP " + res.status);
+document.getElementById("inv-to-nick").value = "";
+document.getElementById("invite-box").classList.add("hidden");
+alert("Приглашение для " + toNick + " отправлено во вкладку Уведомления!");
+loadInvites();
+} catch (e) {
+alert("Ошибка приглашения: " + e.message);
+}
+}
+async function loadInvites() {
 var listBox = document.getElementById("notif-list");
 var badge = document.getElementById("notif-cnt");
 try {
