@@ -63,23 +63,83 @@ function updateClock() {
 setInterval(updateClock, 15000);
 updateClock();
 
-function loadSession() {
-  try {
-    if (window.localStorage) {
-      var saved = localStorage.getItem("funclub_user");
-      if (saved) currentUser = JSON.parse(saved);
+/* === СОХРАНЕНИЕ СЕССИИ (LOCALSTORAGE + COOKIES + URL ?u=) === */
+function setCookie(name, val, days) {
+  var d = new Date();
+  d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+  document.cookie = name + "=" + encodeURIComponent(val) + ";expires=" + d.toUTCString() + ";path=/";
+}
+
+function getCookie(name) {
+  var prefix = name + "=";
+  var parts = document.cookie.split(";");
+  for (var i = 0; i < parts.length; i++) {
+    var c = parts[i].replace(/^\s+|\s+$/g, "");
+    if (c.indexOf(prefix) === 0) {
+      return decodeURIComponent(c.substring(prefix.length));
     }
-  } catch (e) {}
-  applyAuthUI();
+  }
+  return "";
 }
 
 function saveSession() {
+  var jsonStr = currentUser ? JSON.stringify(currentUser) : "";
   try {
     if (window.localStorage) {
-      if (currentUser) localStorage.setItem("funclub_user", JSON.stringify(currentUser));
+      if (jsonStr) localStorage.setItem("funclub_user", jsonStr);
       else localStorage.removeItem("funclub_user");
     }
   } catch (e) {}
+  setCookie("funclub_user", jsonStr, currentUser ? 30 : -1);
+}
+
+function attachUserToLinks() {
+  if (!currentUser || !currentUser.nick) return;
+  var links = document.getElementsByTagName("a");
+  var tag = "u=" + encodeURIComponent(currentUser.nick);
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute("href");
+    if (!href || href.indexOf(".html") === -1 || href.indexOf("http") === 0) continue;
+    if (href.indexOf("u=") === -1) {
+      links[i].setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + tag);
+    }
+  }
+}
+
+function loadSession() {
+  var raw = "";
+  try {
+    if (window.localStorage) raw = localStorage.getItem("funclub_user") || "";
+  } catch (e) {}
+  if (!raw) raw = getCookie("funclub_user");
+
+  if (raw) {
+    try { currentUser = JSON.parse(raw); } catch (e) {}
+  }
+
+  var search = window.location.search || "";
+  var m = search.match(/[?&]u=([^&]+)/);
+  if ((!currentUser || !currentUser.nick) && m && m[1]) {
+    var urlNick = decodeURIComponent(m[1]);
+    currentUser = { nick: urlNick, email: "", guard_enabled: false };
+    xhrApi("GET", "/rest/v1/profiles?username=eq." + encodeURIComponent(urlNick) + "&select=*", null, function(err, rows) {
+      if (!err && rows && rows.length) {
+        currentUser = {
+          id: rows[0].id,
+          nick: rows[0].username,
+          email: rows[0].email,
+          guard_enabled: Boolean(rows[0].guard_enabled),
+          guard_question: rows[0].guard_question || "",
+          guard_answer: rows[0].guard_answer || ""
+        };
+        saveSession();
+        applyAuthUI();
+      }
+    });
+  }
+
+  applyAuthUI();
+  attachUserToLinks();
 }
 
 function applyAuthUI() {
@@ -100,7 +160,7 @@ function applyAuthUI() {
   var skLeft = document.getElementById("sk-left");
   if (skLeft) {
     skLeft.innerHTML = isLogged ? "Аккаунт" : "Вход";
-    skLeft.href = isLogged ? "account.html" : "login.html";
+    skLeft.href = isLogged ? ("account.html?u=" + encodeURIComponent(currentUser.nick)) : "login.html";
   }
 
   if (isLogged) {
@@ -110,13 +170,14 @@ function applyAuthUI() {
     var accNick = document.getElementById("acc-nick-val");
     if (accNick) {
       accNick.innerHTML = escHtml(currentUser.nick);
-      document.getElementById("acc-email-val").innerHTML = escHtml(currentUser.email);
+      document.getElementById("acc-email-val").innerHTML = escHtml(currentUser.email || "Загрузка...");
       var gs = document.getElementById("acc-guard-state");
       gs.innerHTML = currentUser.guard_enabled ? "ВКЛЮЧЕНА" : "Выключена";
       gs.style.color = currentUser.guard_enabled ? "#008833" : "#cc0000";
       document.getElementById("acc-guard-q").value = currentUser.guard_question || "";
     }
   }
+  attachUserToLinks();
 }
 
 /* === ЗАГРУЗКА СЧЁТЧИКОВ И ФАЙЛОВ КАТЕГОРИИ === */
@@ -199,40 +260,38 @@ function validatePassword(pass) {
 }
 
 function doRegister() {
-  var nick = document.getElementById("reg-nick").value.replace(/^\s+|\s+$/g, "");
-  var email = document.getElementById("reg-email").value.replace(/^\s+|\s+$/g, "").toLowerCase();
-  var pass = document.getElementById("reg-pass").value;
-  var guardEnabled = document.getElementById("reg-guard-chk").checked;
-  var guardQ = document.getElementById("reg-guard-q").value.replace(/^\s+|\s+$/g, "");
-  var guardA = document.getElementById("reg-guard-a").value.replace(/^\s+|\s+$/g, "");
-  var st = document.getElementById("reg-status");
-
-  if (nick.length < 3) { st.style.color = "#cc0000"; st.innerHTML = "Ник короче 3 символов!"; return; }
-  if (!email || email.indexOf("@") === -1) { st.style.color = "#cc0000"; st.innerHTML = "Некорректный Email!"; return; }
-  var passErr = validatePassword(pass);
-  if (passErr) { st.style.color = "#cc0000"; st.innerHTML = passErr; return; }
-  if (guardEnabled && (!guardQ || !guardA)) {
-    st.style.color = "#cc0000"; st.innerHTML = "Заполните вопрос и ответ Fun Guard!"; return;
-  }
-
-  st.style.color = "#0c4da2"; st.innerHTML = "Проверка...";
-  xhrApi("GET", "/rest/v1/profiles?email=eq." + encodeURIComponent(email) + "&select=id", null, function(e1, emails) {
-    if (emails && emails.length > 0) { st.style.color = "#cc0000"; st.innerHTML = "Эта почта уже занята!"; return; }
-    xhrApi("GET", "/rest/v1/profiles?username=eq." + encodeURIComponent(nick) + "&select=id", null, function(e2, nicks) {
-      if (nicks && nicks.length > 0) { st.style.color = "#cc0000"; st.innerHTML = "Этот ник уже занят!"; return; }
-      var uid = makeUUID();
-      var payload = {
-        id: uid, username: nick, email: email, password: pass,
-        guard_enabled: guardEnabled,
-        guard_question: guardEnabled ? guardQ : "",
-        guard_answer: guardEnabled ? guardA : ""
-      };
-      xhrApi("POST", "/rest/v1/profiles", payload, function(e3) {
-        if (e3) { st.style.color = "#cc0000"; st.innerHTML = "Ошибка БД: " + e3; return; }
-        currentUser = { id: uid, nick: nick, email: email, guard_enabled: guardEnabled, guard_question: payload.guard_question, guard_answer: payload.guard_answer };
-        saveSession();
+var nick = document.getElementById("reg-nick").value.replace(/^\s+|\s+$/g, "");
+var email = document.getElementById("reg-email").value.replace(/^\s+|\s+$/g, "").toLowerCase();
+var pass = document.getElementById("reg-pass").value;
+var guardEnabled = document.getElementById("reg-guard-chk").checked;
+var guardQ = document.getElementById("reg-guard-q").value.replace(/^\s+|\s+$/g, "");
+var guardA = document.getElementById("reg-guard-a").value.replace(/^\s+|\s+$/g, "");
+var st = document.getElementById("reg-status");
+if (nick.length < 3) { st.style.color = "#cc0000"; st.innerHTML = "Ник короче 3 символов!"; return; }
+if (!email || email.indexOf("@") === -1) { st.style.color = "#cc0000"; st.innerHTML = "Некорректный Email!"; return; }
+var passErr = validatePassword(pass);
+if (passErr) { st.style.color = "#cc0000"; st.innerHTML = passErr; return; }
+if (guardEnabled && (!guardQ || !guardA)) {
+st.style.color = "#cc0000"; st.innerHTML = "Заполните вопрос и ответ Fun Guard!"; return;
+}
+st.style.color = "#0c4da2"; st.innerHTML = "Проверка...";
+xhrApi("GET", "/rest/v1/profiles?email=eq." + encodeURIComponent(email) + "&select=id", null, function(e1, emails) {
+if (emails && emails.length > 0) { st.style.color = "#cc0000"; st.innerHTML = "Эта почта уже занята!"; return; }
+xhrApi("GET", "/rest/v1/profiles?username=eq." + encodeURIComponent(nick) + "&select=id", null, function(e2, nicks) {
+if (nicks && nicks.length > 0) { st.style.color = "#cc0000"; st.innerHTML = "Этот ник уже занят!"; return; }
+var uid = makeUUID();
+var payload = {
+id: uid, username: nick, email: email, password: pass,
+guard_enabled: guardEnabled,
+guard_question: guardEnabled ? guardQ : "",
+guard_answer: guardEnabled ? guardA : ""
+};
+xhrApi("POST", "/rest/v1/profiles", payload, function(e3) {
+if (e3) { st.style.color = "#cc0000"; st.innerHTML = "Ошибка БД: " + e3; return; }
+currentUser = { id: uid, nick: nick, email: email, guard_enabled: guardEnabled, guard_question: payload.guard_question, guard_answer: payload.guard_answer };
+saveSession();
 st.style.color = "#008833"; st.innerHTML = "Успешно! Переход в клуб...";
-setTimeout(function() { window.location.href = "index.html"; }, 600);
+setTimeout(function() { window.location.href = "index.html?u=" + encodeURIComponent(nick); }, 600);
 });
 });
 });
@@ -285,11 +344,11 @@ guard_answer: row.guard_answer || ""
 saveSession();
 document.getElementById("login-status").style.color = "#008833";
 document.getElementById("login-status").innerHTML = "Вход выполнен! Переходим...";
-setTimeout(function() { window.location.href = "index.html"; }, 400);
+setTimeout(function() { window.location.href = "index.html?u=" + encodeURIComponent(row.username); }, 400);
 }
 function saveAccountGuard(enable) {
 var st = document.getElementById("acc-status");
-if (!currentUser) return;
+if (!currentUser || !currentUser.id) return;
 var q = document.getElementById("acc-guard-q").value.replace(/^\s+|\s+$/g, "");
 var a = document.getElementById("acc-guard-a").value.replace(/^\s+|\s+$/g, "");
 if (enable && (!q || !a)) { st.style.color = "#cc0000"; st.innerHTML = "Заполните вопрос и ответ!"; return; }
@@ -310,6 +369,7 @@ var np = document.getElementById("acc-new-pass").value;
 var st = document.getElementById("acc-status");
 var err = validatePassword(np);
 if (err) { st.style.color = "#cc0000"; st.innerHTML = err; return; }
+if (!currentUser || !currentUser.id) return;
 xhrApi("PATCH", "/rest/v1/profiles?id=eq." + encodeURIComponent(currentUser.id), { password: np }, function(e) {
 if (e) { st.style.color = "#cc0000"; st.innerHTML = "Ошибка: " + e; return; }
 document.getElementById("acc-new-pass").value = "";
@@ -386,6 +446,7 @@ badge.style.display = "inline-block";
 if (!listBox) return;
 if (!invs.length) { listBox.innerHTML = 'Нет новых уведомлений.'; return; }
 var h = "";
+var uParam = (currentUser && currentUser.nick) ? ("?u=" + encodeURIComponent(currentUser.nick)) : "";
 for (var i = 0; i < invs.length; i++) {
 h += 'Приглашение для: ' + escHtml(invs[i].to_nick) + '';
 h += 'От ' + escHtml(invs[i].from_nick) + ' в «' + escHtml(invs[i].room_name) + '»';
@@ -415,13 +476,14 @@ xhr.onreadystatechange = function() {
 if (xhr.readyState === 4) {
 if (xhr.status >= 200 && xhr.status < 300) {
 var pubUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
+var uParam = (currentUser && currentUser.nick) ? ("?u=" + encodeURIComponent(currentUser.nick)) : "";
 xhrApi("POST", "/rest/v1/files", {
 title: title || file.name, category: cat, description: desc,
 filename: file.name, file_url: pubUrl, size_kb: sizeKb, downloads: 0
 }, function(dbErr) {
 if (dbErr) { st.style.color = "#cc0000"; st.innerHTML = "Ошибка БД: " + dbErr; return; }
 st.style.color = "#008833"; st.innerHTML = "Файл добавлен!";
-setTimeout(function() { window.location.href = "index.html"; }, 600);
+setTimeout(function() { window.location.href = "index.html" + uParam; }, 600);
 });
 } else {
 st.style.color = "#cc0000"; st.innerHTML = "Ошибка загрузки: " + xhr.status;
