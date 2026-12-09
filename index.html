@@ -116,11 +116,11 @@
   <div class="footer">Samsung Fun Club • PostgreSQL + Storage 24/7</div>
 </div>
 <script>
-  var SUPABASE_URL = "https://supabase.co";
+  var SUPABASE_URL = "https://" + "rewudcourfxpwkxpqdhw" + ".supabase.co";
   var SUPABASE_KEY = "sb_publishable_nCG5Ta6J74-M_yoUe4sMcw_2wNsoHVz";
   var ADMIN_PASS = "2222";
   var currentFilter = "ALL";
-  var allFiles = [];
+  var allFiles = new Array();
   var apiHeaders = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
 
   function el(tag, cls, text) {
@@ -131,9 +131,9 @@
   }
 
   function switchTab(tab) {
-    var tabs = ["catalog", "chat", "upload"];
+    var tabs = new Array("catalog", "chat", "upload");
     for (var i = 0; i < tabs.length; i++) {
-      var t = tabs[i];
+      var t = tabs.at(i);
       document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
       document.getElementById("tab-" + t).classList.toggle("active", t === tab);
     }
@@ -178,7 +178,7 @@
       (function(f) {
         var card = el("div", "card");
         card.appendChild(el("div", "cat-icon ic-" + f.category, f.category));
-        var body = el("div", "card-body");
+var body = el("div", "card-body");
 body.appendChild(el("div", "card-title", f.title));
 if (f.description) body.appendChild(el("div", "card-desc", f.description));
 body.appendChild(el("div", "card-meta", "Файл: " + f.filename + " (" + f.size_kb + " КБ) • Скачано: " + f.downloads));
@@ -192,7 +192,7 @@ dlBtn.onclick = function() { downloadRealFile(f); };
 body.appendChild(dlBtn);
 card.appendChild(body);
 box.appendChild(card);
-})(list[i]);
+})(list.at(i));
 }
 }
 function downloadRealFile(item) {
@@ -205,7 +205,7 @@ window.open(item.file_url, "_blank");
 }
 function downloadJad(item) {
 var appName = item.title.replace(/[^\w\s.-]/g, "").trim() || "JavaApp";
-var jad = [
+var lines = new Array(
 "MIDlet-1: " + appName + ", , Main",
 "MIDlet-Jar-Size: " + (item.size_kb * 1024),
 "MIDlet-Jar-URL: " + item.file_url,
@@ -215,9 +215,10 @@ var jad = [
 "MicroEdition-Configuration: CLDC-1.1",
 "MicroEdition-Profile: MIDP-2.0",
 "MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write"
-].join("\r\n");
+);
+var jad = lines.join("\r\n");
 var a = document.createElement("a");
-a.href = URL.createObjectURL(new Blob([jad], { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" }));
+a.href = URL.createObjectURL(new Blob(new Array(jad), { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" }));
 a.download = item.filename.replace(/.jar$/i, ".jad");
 a.click();
 }
@@ -233,9 +234,9 @@ box.textContent = "Сообщений пока нет. Напиши первым
 return;
 }
 for (var i = 0; i < msgs.length; i++) {
-var m = msgs[i];
+var m = msgs.at(i);
 var d = new Date(m.created_at);
-var t = isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+var t = isNaN(d) ? "" : d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
 var row = el("div", "chat-item");
 row.appendChild(el("span", "c-time", "[" + t + "] "));
 row.appendChild(el("span", "c-nick", m.nick + ": "));
@@ -274,7 +275,7 @@ var st = document.getElementById("up-status");
 var btn = document.getElementById("up-btn");
 if (pass !== ADMIN_PASS) { st.style.color = "#cc0000"; st.textContent = "Неверный пароль (нужен 2222)!"; return; }
 if (!fileInput.files.length) { st.style.color = "#cc0000"; st.textContent = "Выбери файл!"; return; }
-var file = fileInput.files[0];
+var file = fileInput.files.item(0);
 var safeName = Date.now() + "" + file.name.replace(/[^A-Za-z0-9.-]/g, "_");
 var sizeKb = Math.max(1, Math.round(file.size / 1024));
 btn.disabled = true;
