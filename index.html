@@ -5,373 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Samsung Fun Club</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2Y1ZjdmYSIgc3Ryb2tlPSIjMGM0ZGEyIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI2LjUiIGN5PSI4LjUiIHI9IjIiIGZpbGw9IiNmMzkyMjMiLz48Y2lyY2xlIGN4PSIxNS41IiBjeT0iOS41IiByPSIyIiBmaWxsPSIjYjUzNzhjIi8+PHRleHQgeD0iNi41IiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmMzkyMjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkY8L3RleHQ+PHRleHQgeD0iMTUuNSIgeT0iMjUiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjYjUzNzhjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VPC90ZXh0Pjx0ZXh0IHg9IjI1IiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxYjc1YmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk48L3RleHQ+PC9zdmc+">
-<style>
-  * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-  body {
-    margin: 0; padding: 10px;
-    background: #1c2430; color: #111;
-    display: flex; justify-content: center;
-  }
-  .phone-shell {
-    width: 100%; max-width: 440px;
-    background: #d6d9ce;
-    background-image: repeating-linear-gradient(
-      0deg,
-      rgba(255,255,255,0.22) 0px,
-      rgba(255,255,255,0.22) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-    border: 3px solid #3a424e;
-    border-radius: 10px; overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
-  }
-  .splash-banner {
-    width: 100%; display: block;
-    border-bottom: 1px solid #9aa095;
-  }
-  .top-lcd-bar {
-    background: linear-gradient(180deg, #e5e8df 0%, #c6cabf 100%);
-    border-bottom: 1px solid #8c9184;
-    padding: 4px 8px;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; font-weight: bold; color: #111;
-  }
-  .lcd-icons {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 12px; color: #1a2332;
-  }
-  .main-tabs {
-    display: flex; flex-wrap: wrap;
-    background: #b8bdb0; border-bottom: 1px solid #7c8275;
-    padding: 3px; gap: 3px;
-  }
-  .m-tab {
-    flex: 1 1 auto; padding: 4px 6px; font-size: 11px; font-weight: bold;
-    border: 1px solid #757b6e; border-radius: 3px;
-    background: linear-gradient(180deg, #f3f5ef 0%, #cfd3c7 100%);
-    color: #111; cursor: pointer; text-align: center;
-  }
-  .m-tab.active {
-    background: linear-gradient(180deg, #2b7de9 0%, #10499e 100%);
-    color: #fff; border-color: #082b63;
-  }
-  .screen-body {
-    min-height: 270px;
-  }
-  .hidden { display: none !important; }
-  .bm-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 10px;
-    border-bottom: 1px solid #aeb3a6;
-    background: rgba(255,255,255,0.28);
-    cursor: pointer; font-size: 15px; font-weight: bold; color: #111;
-  }
-  .bm-row:hover, .bm-row.featured {
-    background: linear-gradient(180deg, #2d7be5 0%, #114ba3 100%);
-    color: #fff;
-    border-top: 1px solid #6ba6f7;
-    border-bottom: 1px solid #092e69;
-  }
-  .bm-left {
-    display: flex; align-items: center; gap: 9px;
-  }
-  .bm-ico {
-    width: 22px; height: 22px; flex-shrink: 0;
-  }
-  .cnt-badge {
-    background: rgba(0,0,0,0.22); color: inherit;
-    padding: 2px 7px; border-radius: 10px; font-size: 11px;
-  }
-  .box-panel {
-    background: #eef1e8; border: 1px solid #8c9184;
-    border-radius: 4px; padding: 7px; margin: 6px; font-size: 12px;
-  }
-  .file-card {
-    background: #f5f7f0; border: 1px solid #8c9184;
-    border-radius: 4px; padding: 7px; margin: 6px;
-  }
-  .file-title { font-weight: bold; font-size: 12px; color: #0c4da2; }
-  .file-desc { font-size: 11px; color: #222; margin: 3px 0; }
-  .file-meta { font-size: 10px; color: #555; margin-bottom: 5px; }
-  .btn-s {
-    padding: 4px 8px; font-size: 11px; font-weight: bold;
-    border: 1px solid #6e7468; border-radius: 3px;
-    background: linear-gradient(180deg, #f4f6f0 0%, #cfd3c7 100%);
-    color: #111; cursor: pointer; margin: 1px;
-  }
-  .btn-blue {
-    background: linear-gradient(180deg, #2b7de9 0%, #10499e 100%);
-    color: #fff; border-color: #082b63;
-  }
-  .btn-green {
-    background: linear-gradient(180deg, #2ba84a 0%, #17702d 100%);
-    color: #fff; border-color: #0d471b;
-  }
-  input[type="text"], input[type="password"], select {
-    width: 100%; padding: 5px; margin: 3px 0 6px;
-    border: 1px solid #7c8275; border-radius: 3px; font-size: 12px;
-    background: #fff;
-  }
-  .chat-box {
-    max-height: 180px; overflow-y: auto;
-    background: #f7f9f2; border: 1px solid #8c9184;
-    padding: 6px; margin: 6px; font-size: 11px;
-  }
-  .chat-line { border-bottom: 1px dashed #b8bdb0; padding: 3px 0; }
-  .chat-time { color: #666; font-size: 10px; }
-  .chat-nick { font-weight: bold; color: #0c4da2; cursor: pointer; }
-  .soft-keys {
-    display: grid; grid-template-columns: 1fr 1.3fr 1fr;
-    background: linear-gradient(180deg, #98a2ac 0%, #68727c 100%);
-    border-top: 2px solid #434b54;
-    color: #fff; font-weight: bold; font-size: 12px;
-    text-shadow: 0 1px 1px rgba(0,0,0,0.6);
-  }
-  .soft-keys span {
-    padding: 7px 6px; text-align: center; cursor: pointer;
-    border-right: 1px solid #4e5660;
-  }
-  .soft-keys span:last-child { border-right: none; }
-  .soft-keys span:active { background: #4e5660; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="phone-shell">
-  <!-- Оригинальная заставка SAMSUNG FUN Club https://samsungmobile.com (SVG Base64) -->
   <img class="splash-banner" alt="SAMSUNG FUN Club" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMTMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2M4Y2FjZSIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjZWFlY2VmIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIxMzAiIGZpbGw9InVybCgjYmcpIi8+PHRleHQgeD0iMjM4IiB5PSI0MCIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjIuNSIgZmlsbD0iIzBkM2I4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0FNU1VORzwvdGV4dD48Y2lyY2xlIGN4PSIxMTMiIGN5PSIzNiIgcj0iNSIgZmlsbD0iI2Y1OTIyMyIvPjxjaXJjbGUgY3g9IjE1NyIgY3k9IjUwIiByPSI1IiBmaWxsPSIjYjgzNzhkIi8+PHRleHQgeD0iMTA0IiB5PSI4NyIgZm9udC1mYW1pbHk9IkNvbWljIFNhbnMgTVMsQXJpYWwgUm91bmRlZCBNVCxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZjU5MjIzIj5GPC90ZXh0Pjx0ZXh0IHg9IjEzOCIgeT0iODciIGZvbnQtZmFtaWx5PSJDb21pYyBTYW5zIE1TLEFyaWFsIFJvdW5kZWQgTVQsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2I4Mzc4ZCI+VTwvdGV4dD48dGV4dCB4PSIxNzciIHk9Ijg3IiBmb250LWZhbWlseT0iQ29taWMgU2FucyBNUyxBcmlhbCBSb3VuZGVkIE1ULEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxNjc2YmMiPk48L3RleHQ+PHRleHQgeD0iMjI4IiB5PSI4NiIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzciIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwZDNkODciPkNsdWI8L3RleHQ+PHRleHQgeD0iMjIwIiB5PSIxMTIiIGZvbnQtZmFtaWx5PSJUYWhvbWEsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM0NDQ0NDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnd3dy5zYW1zdW5nbW9iaWxlLmNvbTwvdGV4dD48L3N2Zz4=" />
 
-  <!-- Верхний LCD-бар -->
   <div class="top-lcd-bar">
-    <span id="screen-title">Bookmarks</span>
-    <div class="lcd-icons">
-      <span id="user-badge" style="font-size:10px; color:#0c4da2;">Гость</span>
-      <span>✉</span>
-      <span>🔊</span>
-      <span>🎵</span>
-      <span id="clock-txt">09:42</span>
-    </div>
+    Bookmarks • <span id="user-badge" style="color:#0c4da2;">Гость</span> • БД: <b id="db-ind">...</b> • ✉ 🔊 🎵 <span id="clock-txt">09:42</span>
   </div>
 
-  <!-- Вкладки управления порталом -->
   <div class="main-tabs">
-    <button class="m-tab active" id="m-tab-files" onclick="openMainTab('files')">Зона обмена</button>
-    <button class="m-tab hidden" id="m-tab-chat" onclick="openMainTab('chat')">Чат</button>
-    <button class="m-tab hidden" id="m-tab-upload" onclick="openMainTab('upload')">Загрузить</button>
-    <button class="m-tab" id="m-tab-notif" onclick="openMainTab('notif')">Уведомл. <span id="notif-cnt" class="hidden">0</span></button>
-    <button class="m-tab" id="m-tab-auth" onclick="openMainTab('auth')">Вход / Рег.</button>
-    <button class="m-tab hidden" id="m-tab-account" onclick="openMainTab('account')">Аккаунт</button>
-    <span style="font-size:10px; align-self:center; padding:0 4px;">БД:<b id="db-ind">...</b></span>
+    <a href="index.html" class="m-tab active">Зона обмена</a>
+    <a href="chat.html" class="m-tab" id="m-tab-chat" style="display:none;">Чат</a>
+    <a href="upload.html" class="m-tab" id="m-tab-upload" style="display:none;">Загрузить</a>
+    <a href="notif.html" class="m-tab">Уведомл. <span id="notif-cnt" style="display:none;">0</span></a>
+    <a href="login.html" class="m-tab" id="m-tab-auth">Вход / Рег.</a>
+    <a href="account.html" class="m-tab" id="m-tab-account" style="display:none;">Аккаунт</a>
   </div>
 
   <div class="screen-body">
-    <!-- 1. ЗОНА ОБМЕНА -->
-    <div id="sec-files">
-      <div id="bookmarks-menu">
-        <div class="bm-row featured" onclick="openCategory('APP', 'Samsung Fun Club / Софт')">
-          <div class="bm-left">
-            <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZjNmM2VkIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2M0YzRiYSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
-            <span>Samsung Fun Club</span>
-          </div>
-          <span class="cnt-badge" id="cnt-APP">0</span>
-        </div>
+    <a href="apps.html" class="bm-row featured">
+      <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZjNmM2VkIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2M0YzRiYSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
+      Samsung Fun Club (Софт) <span class="cnt-badge" id="cnt-APP">0</span>
+    </a>
 
-        <div class="bm-row" onclick="openCategory('SOUND', 'МР3 и звуки')">
-          <div class="bm-left">
-            <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
-            <span>МР3 и звуки</span>
-          </div>
-          <span class="cnt-badge" id="cnt-SOUND">0</span>
-        </div>
+    <a href="sounds.html" class="bm-row">
+      <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
+      МР3 и звуки <span class="cnt-badge" id="cnt-SOUND">0</span>
+    </a>
 
-        <div class="bm-row" onclick="openCategory('GAME', 'Java-Игры')">
-          <div class="bm-left">
-            <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
-            <span>Java-Игры</span>
-          </div>
-          <span class="cnt-badge" id="cnt-GAME">0</span>
-        </div>
+    <a href="games.html" class="bm-row">
+      <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
+      Java-Игры <span class="cnt-badge" id="cnt-GAME">0</span>
+    </a>
 
-        <div class="bm-row" onclick="openCategory('THEME', 'Картинки')">
-          <div class="bm-left">
-            <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
-            <span>Картинки</span>
-          </div>
-          <span class="cnt-badge" id="cnt-THEME">0</span>
-        </div>
+    <a href="themes.html" class="bm-row">
+      <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
+      Картинки и Темы <span class="cnt-badge" id="cnt-THEME">0</span>
+    </a>
 
-        <div class="bm-row" onclick="openCategory('VIDEO', 'Анимации')">
-          <div class="bm-left">
-            <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
-            <span>Анимации</span>
-          </div>
-          <span class="cnt-badge" id="cnt-VIDEO">0</span>
-        </div>
-      </div>
-
-      <div id="category-view" class="hidden">
-        <div class="box-panel" style="cursor:pointer; font-weight:bold; color:#0c4da2;" onclick="backToBookmarks()">
-          <span id="cat-header-name">◀ Назад к закладкам</span> [Список]
-        </div>
-        <div id="files-list"></div>
-      </div>
-    </div>
-    <!-- 2. ЧАТ-КОМНАТЫ -->
-    <div id="sec-chat" class="hidden">
-      <div id="rooms-menu">
-        <div class="box-panel">
-          <b>Создать / войти в свою комнату:</b>
-          <input type="text" id="custom-room-input" placeholder="Название комнаты..." />
-          <button class="btn-s btn-blue" onclick="joinCustomRoom()">Открыть комнату</button>
-        </div>
-        <div class="bm-row" onclick="enterRoom('Общий зал')"><span>💬 Общий зал Fun Club</span><span>▶</span></div>
-        <div class="bm-row" onclick="enterRoom('Java и Прошивки')"><span>⚙ Java и Прошивки</span><span>▶</span></div>
-        <div class="bm-row" onclick="enterRoom('Игры 220x176')"><span>🎮 Игры 220x176</span><span>▶</span></div>
-      </div>
-
-      <div id="active-room-view" class="hidden">
-        <div class="box-panel" style="cursor:pointer; font-weight:bold; color:#0c4da2;" onclick="backToRooms()">
-          <span id="active-room-title">◀ Комнаты</span> [Комнаты]
-        </div>
-        <div class="box-panel">
-          Вы пишете как: <b id="chat-my-nick"></b>
-          <input type="text" id="chat-msg" placeholder="Сообщение..." maxlength="180" />
-          <button class="btn-s btn-blue" onclick="sendChat()">Отправить</button>
-          <button class="btn-s" onclick="toggleInviteBox()">Пригласить друга</button>
-          <div id="invite-box" class="hidden" style="margin-top:5px; border-top:1px solid #999; padding-top:5px;">
-            Кого пригласить (ник друга):
-            <input type="text" id="inv-to-nick" placeholder="Ник друга..." />
-            <button class="btn-s btn-green" onclick="sendInvite()">Отправить приглашение</button>
-          </div>
-        </div>
-        <div class="chat-box" id="chat-messages">Загрузка сообщений...</div>
-      </div>
-    </div>
-
-    <!-- 3. ЗАГРУЗКА ФАЙЛА -->
-    <div id="sec-upload" class="hidden">
-      <div class="box-panel">
-        Название файла:
-        <input type="text" id="up-title" />
-        Закладка (Категория):
-        <select id="up-cat">
-          <option value="GAME">Java-Игры (.jar)</option>
-          <option value="SOUND">МР3 и звуки (.mp3/.wav/.mid)</option>
-          <option value="THEME">Картинки и Темы (.smt/.jpg/.png)</option>
-          <option value="VIDEO">Видео и Анимации (.3gp/.mp4/.gif)</option>
-          <option value="APP">Программы и Софт (.jar)</option>
-        </select>
-        Описание:
-        <input type="text" id="up-desc" />
-        Выбери файл:
-        <input type="file" id="up-file" />
-        Пароль админа для публикации:
-        <input type="password" id="up-pass" />
-        <button class="btn-s btn-green" id="up-btn" onclick="uploadFile()">Загрузить в зону обмена</button>
-        <div id="up-status" style="margin-top:4px; font-weight:bold;"></div>
-      </div>
-    </div>
-
-    <!-- 4. УВЕДОМЛЕНИЯ -->
-    <div id="sec-notif" class="hidden">
-      <div class="box-panel" style="display:flex; justify-content:space-between; align-items:center;">
-        <b>Уведомления и приглашения</b>
-        <button class="btn-s" onclick="loadInvites()">[Обновить]</button>
-      </div>
-      <div id="notif-list">Загрузка уведомлений...</div>
-    </div>
-
-    <!-- 5. ВХОД И РЕГИСТРАЦИЯ -->
-    <div id="sec-auth" class="hidden">
-      <div style="margin:6px;">
-        <button class="btn-s btn-blue" onclick="showAuthMode('login')">Вход</button>
-        <button class="btn-s" onclick="showAuthMode('register')">Регистрация</button>
-      </div>
-
-      <div id="auth-login-box" class="box-panel">
-        <div id="login-step-1">
-          <div style="font-size:11px; color:#333; margin-bottom:5px;">
-            💡 <b>Подсказка:</b> Регистр букв в пароле учитывается! Пароли <b>password123</b> и <b>PASSword123</b> — это разные пароли.
-          </div>
-          Логин (Ник):
-          <input type="text" id="login-nick" />
-          Пароль:
-          <input type="password" id="login-pass" />
-          <button class="btn-s btn-blue" id="btn-do-login" onclick="doLogin()">Войти в Samsung Fun Club</button>
-        </div>
-
-        <div id="login-guard-step" class="hidden">
-          <b>🛡 Защита аккаунта Fun Guard</b><br />
-          Секретный вопрос: <b id="login-guard-q" style="color:#0c4da2;"></b><br />
-          Ваш секретный ответ:
-          <input type="text" id="login-guard-a" />
-          <button class="btn-s btn-green" onclick="verifyFunGuardLogin()">Подтвердить вход</button>
-          <button class="btn-s" onclick="cancelFunGuardLogin()">Назад</button>
-        </div>
-
-        <div id="login-status" style="margin-top:4px; font-weight:bold;"></div>
-      </div>
-
-      <div id="auth-reg-box" class="box-panel hidden">
-        Придумай Ник (Логин):
-        <input type="text" id="reg-nick" />
-        Электронная почта (Email):
-        <input type="text" id="reg-email" />
-        Придумай Пароль (мин. 8 символов, только латиница/цифры):
-        <input type="password" id="reg-pass" />
-        <label style="display:block; margin:4px 0;">
-          <input type="checkbox" id="reg-guard-chk" onchange="toggleRegGuard()" /> 🛡 Поставить защиту Fun Guard
-        </label>
-        <div id="reg-guard-fields" class="hidden">
-          Секретный вопрос:
-          <input type="text" id="reg-guard-q" />
-          Секретный ответ (один):
-          <input type="text" id="reg-guard-a" />
-        </div>
-        <button class="btn-s btn-green" id="btn-do-reg" onclick="doRegister()">Зарегистрироваться</button>
-        <div id="reg-status" style="margin-top:4px; font-weight:bold;"></div>
-      </div>
-    </div>
-
-    <!-- 6. АККАУНТ -->
-    <div id="sec-account" class="hidden">
-      <div class="box-panel">
-        <b>⚙ Параметры аккаунта Fun Club</b><br />
-        Ник (Логин): <b id="acc-nick-val"></b><br />
-        Почта: <b id="acc-email-val"></b><br />
-        Защита Fun Guard: <b id="acc-guard-state"></b>
-      </div>
-
-      <div class="box-panel">
-        <b>🛡 Поставить защиту Fun Guard</b>
-        <input type="text" id="acc-guard-q" placeholder="Секретный вопрос..." />
-        <input type="text" id="acc-guard-a" placeholder="Секретный ответ..." />
-        <button class="btn-s btn-green" onclick="saveAccountGuard(true)">Включить / Обновить</button>
-        <button class="btn-s" onclick="saveAccountGuard(false)">Отключить</button>
-      </div>
-
-      <div class="box-panel">
-        Сменить пароль (мин. 8 латинских символов):
-        <input type="password" id="acc-new-pass" />
-        <button class="btn-s btn-blue" onclick="changeAccountPassword()">Сохранить новый пароль</button>
-      </div>
-
-      <div style="margin:6px;">
-        <button class="btn-s" style="background:#cc0000; color:#fff; width:100%;" onclick="doLogout()">Выйти из аккаунта</button>
-      </div>
-      <div id="acc-status" style="margin:6px; font-weight:bold;"></div>
-    </div>
+    <a href="video.html" class="bm-row">
+      <img class="bm-ico" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMmgxMGw2IDZ2MTRINGN6IiBmaWxsPSIjZDMyZjlmIiBzdHJva2U9IiM2YzE0NGYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyIDIwLDggMTQsOCIgZmlsbD0iI2Y0OGZiMSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxNyIgcj0iNSIgZmlsbD0iIzM4OTdlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=" />
+      Видео и Анимации <span class="cnt-badge" id="cnt-VIDEO">0</span>
+    </a>
   </div>
 
-  <!-- Нижняя панель софт-клавиш Samsung -->
   <div class="soft-keys">
-    <span id="sk-left" onclick="openMainTab('auth')">Вход</span>
-    <span onclick="openMainTab('files')">Зона обмена</span>
-    <span onclick="handleBackKey()">Назад</span>
+    <a href="login.html" id="sk-left">Вход</a>
+    <a href="index.html">Зона обмена</a>
+    <a href="register.html">Регистрация</a>
   </div>
 </div>
 
-<script src="db.js"></script>
+<script type="text/javascript" src="db.js"></script>
 </body>
 </html>
