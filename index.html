@@ -6,51 +6,21 @@
   <title>Samsung Fun Club — GT-E2222 (24/7)</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 6px; background: #d8e4f2;
-      font-family: Tahoma, Arial, sans-serif; font-size: 12px; color: #112233;
-      display: flex; justify-content: center;
-    }
-    .container {
-      width: 100%; max-width: 340px; background: #fff;
-      border: 2px solid #0055aa; box-shadow: 0 3px 10px rgba(0,40,100,0.2);
-    }
-    .logo-bar {
-      background: linear-gradient(180deg, #fff 0%, #e4e9f0 100%);
-      text-align: center; padding: 6px 4px 2px 4px; border-bottom: 2px solid #0055aa;
-    }
+    body { margin: 0; padding: 6px; background: #d8e4f2; font-family: Tahoma, Arial, sans-serif; font-size: 12px; color: #112233; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 340px; background: #fff; border: 2px solid #0055aa; box-shadow: 0 3px 10px rgba(0,40,100,0.2); }
+    .logo-bar { background: linear-gradient(180deg, #fff 0%, #e4e9f0 100%); text-align: center; padding: 6px 4px 2px 4px; border-bottom: 2px solid #0055aa; }
     .logo-svg { width: 190px; height: auto; display: inline-block; }
-    .sub-header {
-      background: #0055aa; color: #ffff66; text-align: center;
-      font-weight: bold; padding: 4px; font-size: 11px;
-    }
+    .sub-header { background: #0055aa; color: #ffff66; text-align: center; font-weight: bold; padding: 4px; font-size: 11px; }
     .nav { display: flex; background: #0b2c54; border-bottom: 2px solid #0088ee; }
-    .nav button {
-      flex: 1; background: none; border: none; border-right: 1px solid #224c80;
-      color: #fff; font-weight: bold; padding: 6px 2px; cursor: pointer; font-size: 11px;
-    }
+    .nav button { flex: 1; background: none; border: none; border-right: 1px solid #224c80; color: #fff; font-weight: bold; padding: 6px 2px; cursor: pointer; font-size: 11px; }
     .nav button:last-child { border-right: none; }
     .nav button.active { background: #ff8800; color: #fff; }
-    .status-bar {
-      background: #eef6ff; border-bottom: 1px solid #b8d4f5;
-      padding: 3px 6px; font-size: 10px; color: #225588;
-      display: flex; justify-content: space-between;
-    }
+    .status-bar { background: #eef6ff; border-bottom: 1px solid #b8d4f5; padding: 3px 6px; font-size: 10px; color: #225588; display: flex; justify-content: space-between; }
     .content { padding: 6px; }
-    .filter-bar {
-      background: #f0f5fa; border: 1px solid #c5daf0;
-      padding: 4px; margin-bottom: 6px; text-align: center; font-size: 11px;
-    }
+    .filter-bar { background: #f0f5fa; border: 1px solid #c5daf0; padding: 4px; margin-bottom: 6px; text-align: center; font-size: 11px; }
     .filter-bar a { color: #0055aa; text-decoration: none; font-weight: bold; margin: 0 3px; cursor: pointer; }
-    .card {
-      border: 1px solid #b8d0eb; background: #f9fcff;
-      padding: 6px; margin-bottom: 6px; display: flex; gap: 6px; align-items: flex-start;
-    }
-    .cat-icon {
-      width: 34px; height: 34px; border-radius: 5px; color: #fff;
-      font-weight: bold; font-size: 10px; display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0;
-    }
+    .card { border: 1px solid #b8d0eb; background: #f9fcff; padding: 6px; margin-bottom: 6px; display: flex; gap: 6px; align-items: flex-start; }
+    .cat-icon { width: 34px; height: 34px; border-radius: 5px; color: #fff; font-weight: bold; font-size: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .ic-GAME { background: linear-gradient(135deg, #ff7700, #dd3300); }
     .ic-APP { background: linear-gradient(135deg, #0088ee, #0044aa); }
     .ic-THEME { background: linear-gradient(135deg, #aa33cc, #661188); }
@@ -59,17 +29,12 @@
     .card-title { font-weight: bold; color: #003366; font-size: 12px; }
     .card-desc { font-size: 11px; color: #334455; margin: 2px 0; }
     .card-meta { font-size: 10px; color: #667788; margin-bottom: 4px; }
-    .btn {
-      display: inline-block; padding: 3px 7px; font-size: 11px; font-weight: bold;
-      color: #fff; text-decoration: none; border: none; border-radius: 3px; cursor: pointer; margin-right: 3px;
-    }
+    .btn { display: inline-block; padding: 3px 7px; font-size: 11px; font-weight: bold; color: #fff; text-decoration: none; border: none; border-radius: 3px; cursor: pointer; margin-right: 3px; }
     .btn-dl { background: #0066cc; }
     .btn-jad { background: #009944; }
     .form-box { background: #f2f7fd; border: 1px solid #b8d4f5; padding: 6px; margin-bottom: 6px; }
     .form-box label { display: block; font-weight: bold; margin-bottom: 2px; font-size: 11px; }
-    .form-box input, .form-box select {
-      width: 100%; padding: 4px; margin-bottom: 6px; border: 1px solid #7aa8db; font-size: 12px;
-    }
+    .form-box input, .form-box select { width: 100%; padding: 4px; margin-bottom: 6px; border: 1px solid #7aa8db; font-size: 12px; }
     .chat-list { max-height: 280px; overflow-y: auto; border: 1px solid #c5daf0; background: #fff; padding: 4px; }
     .chat-item { border-bottom: 1px dashed #d0e0f0; padding: 4px 2px; word-wrap: break-word; }
     .c-time { color: #778899; font-size: 10px; }
@@ -93,18 +58,15 @@
     </svg>
   </div>
   <div class="sub-header">ПОРТАЛ ДЛЯ SAMSUNG GT-E2222 (220x176)</div>
-
   <div class="nav">
     <button id="tab-catalog" class="active" onclick="switchTab('catalog')">Каталог</button>
     <button id="tab-chat" onclick="switchTab('chat')">Общий чат</button>
     <button id="tab-upload" onclick="switchTab('upload')">Загрузить</button>
   </div>
-
   <div class="status-bar">
     <span>База: <b id="db-status" style="color:#cc6600;">подключение...</b></span>
     <span>24/7 Cloud</span>
   </div>
-
   <div class="content">
     <div id="view-catalog">
       <div class="filter-bar">
@@ -116,7 +78,6 @@
       </div>
       <div id="files-container">Загрузка каталога...</div>
     </div>
-
     <div id="view-chat" class="hidden">
       <div class="form-box">
         <label>Ник (необязательно):</label>
@@ -130,7 +91,6 @@
       </div>
       <div class="chat-list" id="chat-container">Загрузка сообщений...</div>
     </div>
-
     <div id="view-upload" class="hidden">
       <div class="form-box">
         <label>Название файла:</label>
@@ -153,26 +113,17 @@
       </div>
     </div>
   </div>
-
   <div class="footer">Samsung Fun Club • PostgreSQL + Storage 24/7</div>
 </div>
-
 <script>
   const SUPABASE_URL = "https://supabase.co";
   const SUPABASE_KEY = "sb_publishable_nCG5Ta6J74-M_yoUe4sMcw_2wNsoHVz";
   const ADMIN_PASS = "2222";
-
   let currentFilter = "ALL";
   let allFiles = [];
+  const apiHeaders = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
 
-  const apiHeaders = {
-    "apikey": SUPABASE_KEY,
-    "Content-Type": "application/json"
-  };
-
-  function esc(s) {
-    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  }
+  function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
   function switchTab(tab) {
     ["catalog","chat","upload"].forEach(t => {
@@ -183,20 +134,14 @@
     if (tab === "chat") loadChat();
   }
 
-  function setFilter(cat) {
-    currentFilter = cat;
-    renderFiles();
-  }
+  function setFilter(cat) { currentFilter = cat; renderFiles(); }
 
   async function loadFiles() {
     const st = document.getElementById("db-status");
     const box = document.getElementById("files-container");
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/files?select=*&order=id.desc`, { headers: apiHeaders });
-      if (!res.ok) {
-        const txt = await res.text();
-        throw new Error(`HTTP ${res.status}: ${txt}`);
-      }
+      const res = await fetch(SUPABASE_URL + "/rest/v1/files?select=*&order=id.desc", { headers: apiHeaders });
+      if (!res.ok) throw new Error("HTTP " + res.status);
       allFiles = await res.json();
       st.textContent = "PostgreSQL (24/7)";
       st.style.color = "#008833";
@@ -204,7 +149,7 @@
     } catch (e) {
       st.textContent = "ошибка";
       st.style.color = "#cc0000";
-      box.innerHTML = `<div class="form-box" style="color:#cc0000;">Ошибка подключения к Supabase:<br/><b>${esc(e.message)}</b></div>`;
+      box.innerHTML = '<div class="form-box" style="color:#cc0000;">Ошибка: ' + esc(e.message) + '</div>';
     }
   }
 
@@ -217,14 +162,14 @@
     }
     box.innerHTML = list.map(f => {
       const isJar = f.filename.toLowerCase().endsWith(".jar");
-const jadBtn = isJar ? <button class="btn btn-jad" onclick="downloadJad(${f.id})">.JAD</button> : "";
-return  <div class="card"> <div class="cat-icon ic-${esc(f.category)}">${esc(f.category)}</div> <div class="card-body"> <div class="card-title">${esc(f.title)}</div> <div class="card-desc">${esc(f.description || "")}</div> <div class="card-meta">Файл: ${esc(f.filename)} (${f.size_kb} КБ) • Скачано: ${f.downloads}</div> ${jadBtn} <button class="btn btn-dl" onclick="downloadRealFile(${f.id})">Скачать</button> </div> </div>;
+      const jadBtn = isJar ? '<button class="btn btn-jad" onclick="downloadJad(' + f.id + ')">.JAD</button>' : "";
+return '' + esc(f.category) + '' + esc(f.title) + '' + esc(f.description || "") + 'Файл: ' + esc(f.filename) + ' (' + f.size_kb + ' КБ) • Скачано: ' + f.downloads + '' + jadBtn + 'Скачать';
 }).join("");
 }
 async function downloadRealFile(id) {
 const item = allFiles.find(x => x.id === id);
 if (!item) return;
-fetch(${SUPABASE_URL}/rest/v1/files?id=eq.${id}, {
+fetch(SUPABASE_URL + "/rest/v1/files?id=eq." + id, {
 method: "PATCH", headers: apiHeaders,
 body: JSON.stringify({ downloads: (item.downloads || 0) + 1 })
 }).then(() => loadFiles());
@@ -235,15 +180,15 @@ const item = allFiles.find(x => x.id === id);
 if (!item) return;
 const appName = item.title.replace(/[^\w\s.-]/g, "").trim() || "JavaApp";
 const jad = [
-MIDlet-1: ${appName}, , Main,
-MIDlet-Jar-Size: ${item.size_kb * 1024},
-MIDlet-Jar-URL: ${item.file_url},
-MIDlet-Name: ${appName},
-MIDlet-Vendor: SamsungFunClub,
-MIDlet-Version: 1.0,
-MicroEdition-Configuration: CLDC-1.1,
-MicroEdition-Profile: MIDP-2.0,
-MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write
+"MIDlet-1: " + appName + ", , Main",
+"MIDlet-Jar-Size: " + (item.size_kb * 1024),
+"MIDlet-Jar-URL: " + item.file_url,
+"MIDlet-Name: " + appName,
+"MIDlet-Vendor: SamsungFunClub",
+"MIDlet-Version: 1.0",
+"MicroEdition-Configuration: CLDC-1.1",
+"MicroEdition-Profile: MIDP-2.0",
+"MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write"
 ].join("\r\n");
 const a = document.createElement("a");
 a.href = URL.createObjectURL(new Blob([jad], { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" }));
@@ -253,21 +198,16 @@ a.click();
 async function loadChat() {
 const box = document.getElementById("chat-container");
 try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/chat?select=*&order=id.desc&limit=30, { headers: apiHeaders });
+const res = await fetch(SUPABASE_URL + "/rest/v1/chat?select=*&order=id.desc&limit=30", { headers: apiHeaders });
 if (!res.ok) throw new Error("HTTP " + res.status);
 const msgs = await res.json();
-if (!msgs.length) {
-box.innerHTML = "Сообщений пока нет. Напиши первым!";
-return;
-}
+if (!msgs.length) { box.innerHTML = "Сообщений пока нет. Напиши первым!"; return; }
 box.innerHTML = msgs.map(m => {
 const d = new Date(m.created_at);
 const t = isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-return <div class="chat-item"><span class="c-time">[${t}]</span> <span class="c-nick">${esc(m.nick)}:</span> ${esc(m.msg)}</div>;
+return '[' + t + '] ' + esc(m.nick) + ': ' + esc(m.msg) + '';
 }).join("");
-} catch (e) {
-box.innerHTML = "Ошибка чата: " + esc(e.message);
-}
+} catch (e) { box.innerHTML = "Ошибка чата: " + esc(e.message); }
 }
 async function sendChat() {
 const nick = document.getElementById("chat-nick").value.trim() || "Аноним_E2222";
@@ -276,15 +216,13 @@ const msg = msgEl.value.trim();
 if (!msg) return;
 msgEl.value = "";
 try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/chat, {
+const res = await fetch(SUPABASE_URL + "/rest/v1/chat", {
 method: "POST", headers: apiHeaders,
 body: JSON.stringify({ nick: nick.slice(0, 18), msg: msg.slice(0, 180) })
 });
 if (!res.ok) throw new Error("HTTP " + res.status);
 loadChat();
-} catch (e) {
-alert("Ошибка отправки: " + e.message);
-}
+} catch (e) { alert("Ошибка отправки: " + e.message); }
 }
 async function uploadFile() {
 const title = document.getElementById("up-title").value.trim();
@@ -297,25 +235,22 @@ const btn = document.getElementById("up-btn");
 if (pass !== ADMIN_PASS) { st.style.color="#cc0000"; st.textContent="Неверный пароль (нужен 2222)!"; return; }
 if (!fileInput.files.length) { st.style.color="#cc0000"; st.textContent="Выбери файл!"; return; }
 const file = fileInput.files[0];
-const safeName = ${Date.now()}_${file.name.replace(/[^A-Za-z0-9._-]/g, "_")};
+const safeName = Date.now() + "" + file.name.replace(/[^A-Za-z0-9.-]/g, "_");
 const sizeKb = Math.max(1, Math.round(file.size / 1024));
 btn.disabled = true;
 st.style.color = "#0055aa";
 st.textContent = "Загружаем в Supabase Storage...";
 try {
-const upRes = await fetch(${SUPABASE_URL}/storage/v1/object/funclub_files/${safeName}, {
+const upRes = await fetch(SUPABASE_URL + "/storage/v1/object/funclub_files/" + safeName, {
 method: "POST",
 headers: { "apikey": SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
 body: file
 });
 if (!upRes.ok) throw new Error("Storage HTTP " + upRes.status);
-const publicUrl = ${SUPABASE_URL}/storage/v1/object/public/funclub_files/${safeName};
-const dbRes = await fetch(${SUPABASE_URL}/rest/v1/files, {
+const publicUrl = SUPABASE_URL + "/storage/v1/object/public/funclub_files/" + safeName;
+const dbRes = await fetch(SUPABASE_URL + "/rest/v1/files", {
 method: "POST", headers: apiHeaders,
-body: JSON.stringify({
-title: title || file.name, category, description,
-filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0
-})
+body: JSON.stringify({ title: title || file.name, category, description, filename: file.name, file_url: publicUrl, size_kb: sizeKb, downloads: 0 })
 });
 if (!dbRes.ok) throw new Error("DB HTTP " + dbRes.status);
 st.style.color = "#008833";
@@ -327,15 +262,12 @@ setTimeout(() => switchTab("catalog"), 700);
 } catch (e) {
 st.style.color = "#cc0000";
 st.textContent = "Ошибка: " + e.message;
-} finally {
-btn.disabled = false;
-}
+} finally { btn.disabled = false; }
 }
 setInterval(() => {
 if (!document.getElementById("view-chat").classList.contains("hidden")) loadChat();
 }, 10000);
 loadFiles();
-
 </script>
 </body>
 </html>
