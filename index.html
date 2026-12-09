@@ -1,290 +1,277 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=220, initial-scale=1.0" />
-<title>Samsung Fun Club — GT-E2222</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    background-color: #e9f0f7;
-    color: #10253f;
-    font-family: Tahoma, Arial, sans-serif;
-    font-size: 12px;
-    margin: 0;
-    padding: 4px;
-  }
-  .wrap {
-    max-width: 480px;
-    margin: 0 auto;
-    background: #ffffff;
-    border: 2px solid #0055aa;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .banner {
-    background: linear-gradient(180deg, #ffffff 0%, #dce8f5 100%);
-    text-align: center;
-    padding: 6px 4px 4px 4px;
-    border-bottom: 2px solid #0066cc;
-  }
-  .banner img {
-    max-width: 160px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-  .sub-bar {
-    background: #0055aa;
-    color: #ffff66;
-    font-weight: bold;
-    font-size: 11px;
-    text-align: center;
-    padding: 3px;
-  }
-  .nav {
-    background: #133b6c;
-    padding: 5px 2px;
-    text-align: center;
-  }
-  .nav a {
-    display: inline-block;
-    color: #ffffff;
-    background: #0077dd;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 3px 6px;
-    margin: 1px;
-    border-radius: 3px;
-    font-size: 11px;
-  }
-  .nav a.active {
-    background: #ff8800;
-    color: #ffffff;
-  }
-  .content {
-    padding: 6px;
-  }
-  .box {
-    background: #f4f8fc;
-    border: 1px solid #99bfe6;
-    border-radius: 4px;
-    padding: 6px;
-    margin-bottom: 6px;
-  }
-  .item-row {
-    display: flex;
-    gap: 6px;
-    align-items: flex-start;
-  }
-  .item-icon {
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-    border-radius: 4px;
-    background: #dcebfa;
-    border: 1px solid #7aa8d6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .item-body {
-    flex: 1;
-    min-width: 0;
-  }
-  .badge {
-    display: inline-block;
-    padding: 1px 4px;
-    border-radius: 3px;
-    font-size: 10px;
-    font-weight: bold;
-    color: #fff;
-  }
-  .b-GAME { background: #e65c00; }
-  .b-APP { background: #0077cc; }
-  .b-THEME { background: #8833cc; }
-  .b-SOUND { background: #009944; }
-  .btn {
-    display: inline-block;
-    background: #0066cc;
-    color: #ffffff;
-    padding: 3px 7px;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 3px;
-    font-size: 11px;
-    margin-top: 4px;
-    border: none;
-    cursor: pointer;
-  }
-  .btn-jad { background: #009944; }
-  .btn-warn { background: #cc5500; }
-  .chat-msg {
-    border-bottom: 1px dashed #b3cce6;
-    padding: 4px 0;
-    word-wrap: break-word;
-  }
-  .nick { color: #0055aa; font-weight: bold; }
-  .time { color: #6688aa; font-size: 10px; }
-  input, select, textarea {
-    width: 100%;
-    background: #ffffff;
-    color: #10253f;
-    border: 1px solid #6699cc;
-    border-radius: 3px;
-    padding: 4px;
-    margin-bottom: 5px;
-    font-size: 12px;
-    font-family: inherit;
-  }
-  .footer {
-    background: #dce8f5;
-    text-align: center;
-    color: #446688;
-    font-size: 10px;
-    padding: 5px;
-    border-top: 1px solid #99bfe6;
-  }
-  .status-line {
-    font-size: 10px;
-    color: #006633;
-    background: #e6f7ed;
-    border: 1px solid #99d6b3;
-    padding: 3px 5px;
-    border-radius: 3px;
-    margin-bottom: 5px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samsung Fun Club — GT-E2222 (24/7 PostgreSQL)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 6px;
+      background-color: #d8e4f2;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      color: #112233;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border: 2px solid #0055aa;
+      box-shadow: 0 3px 10px rgba(0, 40, 100, 0.2);
+    }
+    .logo-bar {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%);
+      text-align: center;
+      padding: 6px 4px 2px 4px;
+      border-bottom: 2px solid #0055aa;
+    }
+    .logo-svg {
+      width: 190px;
+      height: auto;
+      display: inline-block;
+    }
+    .sub-header {
+      background: #0055aa;
+      color: #ffff66;
+      text-align: center;
+      font-weight: bold;
+      padding: 4px;
+      font-size: 11px;
+    }
+    .nav {
+      display: flex;
+      background: #0b2c54;
+      border-bottom: 2px solid #0088ee;
+    }
+    .nav button {
+      flex: 1;
+      background: none;
+      border: none;
+      border-right: 1px solid #224c80;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 6px 2px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .nav button:last-child { border-right: none; }
+    .nav button.active {
+      background: #ff8800;
+      color: #ffffff;
+    }
+    .status-bar {
+      background: #eef6ff;
+      border-bottom: 1px solid #b8d4f5;
+      padding: 3px 6px;
+      font-size: 10px;
+      color: #225588;
+      display: flex;
+      justify-content: space-between;
+    }
+    .content { padding: 6px; }
+    .filter-bar {
+      background: #f0f5fa;
+      border: 1px solid #c5daf0;
+      padding: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .filter-bar a {
+      color: #0055aa;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 3px;
+      cursor: pointer;
+    }
+    .card {
+      border: 1px solid #b8d0eb;
+      background: #f9fcff;
+      padding: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .cat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .ic-GAME { background: linear-gradient(135deg, #ff7700, #dd3300); }
+    .ic-APP { background: linear-gradient(135deg, #0088ee, #0044aa); }
+    .ic-THEME { background: linear-gradient(135deg, #aa33cc, #661188); }
+    .ic-SOUND { background: linear-gradient(135deg, #00aa55, #006633); }
+    .card-body { flex: 1; min-width: 0; }
+    .card-title { font-weight: bold; color: #003366; font-size: 12px; }
+    .card-desc { font-size: 11px; color: #334455; margin: 2px 0; }
+    .card-meta { font-size: 10px; color: #667788; margin-bottom: 4px; }
+    .btn {
+      display: inline-block;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-right: 3px;
+    }
+    .btn-dl { background: #0066cc; }
+    .btn-jad { background: #009944; }
+    .form-box {
+      background: #f2f7fd;
+      border: 1px solid #b8d4f5;
+      padding: 6px;
+      margin-bottom: 6px;
+    }
+    .form-box label { display: block; font-weight: bold; margin-bottom: 2px; font-size: 11px; }
+    .form-box input, .form-box select {
+      width: 100%;
+      padding: 4px;
+      margin-bottom: 6px;
+      border: 1px solid #7aa8db;
+      font-size: 12px;
+    }
+    .chat-list {
+      max-height: 280px;
+      overflow-y: auto;
+      border: 1px solid #c5daf0;
+      background: #ffffff;
+      padding: 4px;
+    }
+    .chat-item {
+      border-bottom: 1px dashed #d0e0f0;
+      padding: 4px 2px;
+      word-wrap: break-word;
+    }
+    .chat-item:last-child { border-bottom: none; }
+    .c-time { color: #778899; font-size: 10px; }
+    .c-nick { color: #0055aa; font-weight: bold; }
+    .footer {
+      background: #e6eff8;
+      border-top: 1px solid #b8d4f5;
+      text-align: center;
+      font-size: 10px;
+      color: #446688;
+      padding: 4px;
+    }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="banner">
-    <img src="data:image/png;base64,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" alt="Samsung Fun Club" />
+<div class="container">
+  <div class="logo-bar">
+    <!-- Фирменный логотип Samsung Fun Club -->
+    <svg class="logo-svg" viewBox="0 0 260 115" xmlns="http://w3.org">
+      <text x="130" y="24" text-anchor="middle" font-family="Arial Black, Tahoma, sans-serif" font-weight="900" font-size="14" fill="#0c4da2" letter-spacing="1.5">SAMSUNG</text>
+      <!-- Оранжевая F -->
+      <path d="M35,38 L66,38 L66,48 L48,48 L48,58 L62,58 L62,68 L48,68 L48,88 L35,88 Z" fill="#f58220"/>
+      <circle cx="41" cy="31" r="5" fill="#f58220"/>
+      <!-- Фиолетовая U -->
+      <path d="M73,44 L86,44 L86,68 C86,74 89,77 94,77 C99,77 102,74 102,68 L102,44 L115,44 L115,69 C115,82 106,89 94,89 C82,89 73,82 73,69 Z" fill="#b43e8f"/>
+      <circle cx="94" cy="54" r="4" fill="#b43e8f"/>
+      <!-- Голубая N -->
+      <path d="M123,44 L135,44 L151,68 L151,44 L163,44 L163,88 L151,88 L135,64 L135,88 L123,88 Z" fill="#0089cf"/>
+      <!-- Club -->
+      <text x="172" y="85" font-family="Arial, Tahoma, sans-serif" font-weight="bold" font-size="28" fill="#58595b">Club</text>
+      <text x="130" y="106" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="11.5" fill="#333333">www.samsungmobile.com</text>
+    </svg>
   </div>
-  <div class="sub-bar">ПОРТАЛ ДЛЯ SAMSUNG GT-E2222 (220x176)</div>
+  <div class="sub-header">ПОРТАЛ ДЛЯ SAMSUNG GT-E2222 (220x176)</div>
+
   <div class="nav">
-    <a href="#catalog" id="nav-catalog" onclick="switchTab('catalog');return false;">Каталог</a>
-    <a href="#chat" id="nav-chat" onclick="switchTab('chat');return false;">Общий чат</a>
-    <a href="#upload" id="nav-upload" onclick="switchTab('upload');return false;">Загрузить</a>
+    <button id="tab-catalog" class="active" onclick="switchTab('catalog')">Каталог</button>
+    <button id="tab-chat" onclick="switchTab('chat')">Общий чат</button>
+    <button id="tab-upload" onclick="switchTab('upload')">Загрузить</button>
   </div>
-  <div class="content" id="app"></div>
-  <div class="footer">Samsung Fun Club Edition • База: db.js + Cloud Sync</div>
+
+  <div class="status-bar">
+    <span>База: <b id="db-status" style="color:#cc6600;">подключение...</b></span>
+    <span>24/7 Cloud</span>
+  </div>
+
+  <div class="content">
+    <!-- ВКЛАДКА 1: КАТАЛОГ -->
+    <div id="view-catalog">
+      <div class="filter-bar">
+        <a onclick="setFilter('ALL')">Все</a> |
+        <a onclick="setFilter('GAME')">Игры</a> |
+        <a onclick="setFilter('APP')">Проги</a> |
+        <a onclick="setFilter('THEME')">Темы</a> |
+        <a onclick="setFilter('SOUND')">Звуки</a>
+      </div>
+      <div id="files-container">Загрузка каталога из PostgreSQL...</div>
+    </div>
+
+    <!-- ВКЛАДКА 2: ОБЩИЙ ЧАТ -->
+    <div id="view-chat" class="hidden">
+      <div class="form-box">
+        <label>Ник (необязательно):</label>
+        <input type="text" id="chat-nick" maxlength="18" placeholder="Аноним_E2222" />
+        <label>Сообщение в общий чат:</label>
+        <input type="text" id="chat-msg" maxlength="180" placeholder="Привет с Samsung E2222!" onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn btn-jad" style="width:100%;padding:6px;" onclick="sendChat()">Отправить сообщение</button>
+      </div>
+      <div style="text-align:right;margin-bottom:4px;">
+        <a href="javascript:loadChat()" style="color:#0055aa;font-size:11px;font-weight:bold;">[Обновить чат]</a>
+      </div>
+      <div class="chat-list" id="chat-container">Загрузка сообщений...</div>
+    </div>
+
+    <!-- ВКЛАДКА 3: ЗАГРУЗКА ФАЙЛОВ -->
+    <div id="view-upload" class="hidden">
+      <div class="form-box">
+        <label>Название игры / темы / программы:</label>
+        <input type="text" id="up-title" placeholder="Например: Comcraft 3D / Тема XP" />
+        <label>Категория:</label>
+        <select id="up-cat">
+          <option value="GAME">Игра (.jar)</option>
+          <option value="APP">Программа (.jar)</option>
+          <option value="THEME">Тема (.smt)</option>
+          <option value="SOUND">Звук / Рингтон (.wav/.mp3/.mid)</option>
+        </select>
+        <label>Короткое описание:</label>
+        <input type="text" id="up-desc" placeholder="Идёт на экране 220x176 без тормозов" />
+        <label>Выбери файл (.jar, .smt, .wav, .mp3):</label>
+        <input type="file" id="up-file" />
+        <label>Пароль админа:</label>
+        <input type="password" id="up-pass" placeholder="2222" />
+        <button id="up-btn" class="btn btn-dl" style="width:100%;padding:6px;" onclick="uploadFile()">Загрузить в облако 24/7</button>
+        <div id="up-status" style="margin-top:5px;font-weight:bold;color:#0055aa;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Samsung Fun Club • PostgreSQL + Storage 24/7</div>
 </div>
 
-<!-- Подключаем внешний файл базы данных db.js -->
-<script src="db.js"></script>
 <script>
+  const SUPABASE_URL = "https://supabase.co";
+  const SUPABASE_KEY = "sb_publishable_nCG5Ta6J74-M_yoUe4sMcw_2wNsoHVz";
   const ADMIN_PASS = "2222";
-  const STORAGE_KEY = "samsung_funclub_local_v2";
 
-  // Встроенные SVG-иконки для категорий (не требуют внешних картинок)
-  const ICONS = {
-    GAME: '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4" fill="#ff7700"/><rect x="6" y="10" width="4" height="1.5" fill="#fff"/><rect x="7.25" y="8.75" width="1.5" height="4" fill="#fff"/><circle cx="16" cy="10.5" r="1.3" fill="#fff"/><circle cx="18.2" cy="12.5" r="1.3" fill="#fff"/></svg>',
-    APP: '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="#0077dd"/><rect x="7" y="6" width="10" height="6" fill="#99ddff"/><circle cx="9" cy="15" r="1" fill="#fff"/><circle cx="12" cy="15" r="1" fill="#fff"/><circle cx="15" cy="15" r="1" fill="#fff"/></svg>',
-    THEME: '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#8833cc"/><circle cx="9" cy="10" r="1.5" fill="#ffdd44"/><circle cx="14" cy="9" r="1.5" fill="#55ff99"/><circle cx="15" cy="14" r="1.5" fill="#55ddff"/></svg>',
-    SOUND: '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 17V6l10-2v11" fill="none" stroke="#009944" stroke-width="2.5"/><circle cx="7" cy="17" r="3" fill="#009944"/><circle cx="17" cy="15" r="3" fill="#009944"/></svg>'
+  let currentFilter = "ALL";
+  let allFiles = [];
+
+  const headers = {
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY,
+    "Content-Type": "application/json"
   };
-
-  let state = {
-    files: [],
-    chat: []
-  };
-  let currentTab = "catalog";
-  let currentCat = "ALL";
-  let syncStatus = "Загружена база из db.js";
-
-  function loadInitialState() {
-    const base = window.FUNCLUB_DB || { files: [], chat: [] };
-    state.files = JSON.parse(JSON.stringify(base.files || []));
-    state.chat = JSON.parse(JSON.stringify(base.chat || []));
-
-    // Подмешиваем локальные изменения пользователя (если добавлял файлы/сообщения в браузере)
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.files)) {
-          const existingIds = new Set(state.files.map(f => f.id));
-          parsed.files.forEach(f => {
-            if (!existingIds.has(f.id)) state.files.unshift(f);
-          });
-        }
-        if (Array.isArray(parsed.chat) && parsed.chat.length > state.chat.length) {
-          state.chat = parsed.chat;
-        }
-      }
-    } catch (e) {}
-  }
-
-  function saveLocalState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  // Облачная синхронизация (JSONBlob) для общего чата и новых файлов между устройствами
-  function getCloudId() {
-    const hashMatch = location.hash.match(/db=([0-9a-zA-Z_-]+)/);
-    if (hashMatch) return hashMatch[1];
-    if (window.FUNCLUB_DB && window.FUNCLUB_DB.CLOUD_BIN_ID) return window.FUNCLUB_DB.CLOUD_BIN_ID;
-    return localStorage.getItem("funclub_cloud_id") || "";
-  }
-
-  async function syncFromCloud() {
-    const cid = getCloudId();
-    if (!cid) return;
-    try {
-      const res = await fetch("https://jsonblob.com/api/jsonBlob/" + cid, {
-        headers: { "Accept": "application/json" }
-      });
-      if (res.ok) {
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.chat)) {
-          state.chat = remote.chat;
-        }
-        if (remote && Array.isArray(remote.files)) {
-          const ids = new Set(state.files.map(f => f.id));
-          remote.files.forEach(rf => {
-            if (!ids.has(rf.id)) state.files.unshift(rf);
-          });
-        }
-        syncStatus = "Синхронизировано с облаком (ID: " + cid + ")";
-        saveLocalState();
-        render();
-      }
-    } catch (e) {
-      syncStatus = "Офлайн-режим (база db.js)";
-    }
-  }
-
-  async function pushToCloud() {
-    let cid = getCloudId();
-    try {
-      if (!cid) {
-        const res = await fetch("https://jsonblob.com/api/jsonBlob", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(state)
-        });
-        const loc = res.headers.get("Location") || res.headers.get("X-jsonblob");
-        if (loc) {
-          cid = loc.split("/").pop();
-          localStorage.setItem("funclub_cloud_id", cid);
-          location.hash = "db=" + cid;
-          syncStatus = "Создана облачная база! ID: " + cid;
-        }
-      } else {
-        await fetch("https://jsonblob.com/api/jsonBlob/" + cid, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(state)
-        });
-        syncStatus = "Обновлено в облаке (ID: " + cid + ")";
-      }
-    } catch (e) {
-      syncStatus = "Сохранено локально в браузере";
-    }
-  }
 
   function esc(str) {
     return String(str || "")
@@ -295,254 +282,198 @@
   }
 
   function switchTab(tab) {
-    currentTab = tab;
-    document.querySelectorAll(".nav a").forEach(a => a.classList.remove("active"));
-    const activeEl = document.getElementById("nav-" + tab);
-    if (activeEl) activeEl.classList.add("active");
-    render();
-  }
+    document.getElementById("view-catalog").classList.add("hidden");
+    document.getElementById("view-chat").classList.add("hidden");
+    document.getElementById("view-upload").classList.add("hidden");
+    document.getElementById("tab-catalog").classList.remove("active");
+    document.getElementById("tab-chat").classList.remove("active");
+    document.getElementById("tab-upload").classList.remove("active");
 
-  function filterCat(cat) {
-    currentCat = cat;
-    render();
-  }
+    document.getElementById("view-" + tab).classList.remove("hidden");
+    document.getElementById("tab-" + tab).classList.add("active");
 
-  function downloadFile(id) {
-    const item = state.files.find(f => f.id === id);
-    if (!item) return;
-    item.downloads = (item.downloads || 0) + 1;
-    saveLocalState();
-    render();
-
-    if (!item.data_b64) {
-      alert("Это демонстрационная карточка из db.js. Загрузи реальный файл .jar или .smt через вкладку [Загрузить] и нажми «Скачать обновленный db.js»!");
-      return;
-    }
-    const byteChars = atob(item.data_b64);
-    const byteNums = new Array(byteChars.length);
-    for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
-    const blob = new Blob([new Uint8Array(byteNums)], { type: "application/octet-stream" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = item.filename;
-    a.click();
-  }
-
-  function downloadJad(id) {
-    const item = state.files.find(f => f.id === id);
-    if (!item) return;
-    const baseUrl = location.href.split("#")[0].replace(/index\.html$/i, "");
-    const jad = [
-      "MIDlet-1: " + (item.midlet_name || item.title) + ", , Main",
-      "MIDlet-Jar-Size: " + ((item.size_kb || 64) * 1024),
-      "MIDlet-Jar-URL: " + baseUrl + item.filename,
-      "MIDlet-Name: " + (item.midlet_name || item.title),
-      "MIDlet-Vendor: " + (item.midlet_vendor || "SamsungFunClub"),
-      "MIDlet-Version: " + (item.midlet_version || "1.0"),
-      "MicroEdition-Configuration: CLDC-1.1",
-      "MicroEdition-Profile: MIDP-2.0",
-      "MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write"
-    ].join("\r\n");
-
-    const blob = new Blob([jad], { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = item.filename.replace(/\.jar$/i, "") + ".jad";
-    a.click();
-  }
-
-  async function sendChat(e) {
-    e.preventDefault();
-    const nickEl = document.getElementById("chat-nick");
-    const msgEl = document.getElementById("chat-msg");
-    const nick = (nickEl.value.trim() || "Аноним_E2222").slice(0, 18);
-    const msg = msgEl.value.trim().slice(0, 180);
-    if (!msg) return;
-
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, "0");
-    const mm = String(now.getMinutes()).padStart(2, "0");
-
-    state.chat.unshift({ nick: nick, msg: msg, time: hh + ":" + mm });
-    if (state.chat.length > 50) state.chat.length = 50;
-    msgEl.value = "";
-    saveLocalState();
-    render();
-    await pushToCloud();
-    render();
-  }
-
-  async function handleUpload(e) {
-    e.preventDefault();
-    const pass = document.getElementById("up-pass").value;
-    if (pass !== ADMIN_PASS) {
-      alert("Неверный пароль админа! (По умолчанию: 2222)");
-      return;
-    }
-    const title = document.getElementById("up-title").value.trim();
-    const category = document.getElementById("up-cat").value;
-    const desc = document.getElementById("up-desc").value.trim();
-    const fileInput = document.getElementById("up-file");
-    if (!fileInput.files || !fileInput.files[0]) {
-      alert("Выбери файл для загрузки!");
-      return;
-    }
-    const file = fileInput.files[0];
-    if (file.size > 1500 * 1024) {
-      alert("Файл слишком большой для db.js (лимит до 1.5 МБ).");
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = async function() {
-      const b64 = reader.result.split(",")[1];
-      const isJar = file.name.toLowerCase().endsWith(".jar");
-      const newItem = {
-        id: Date.now(),
-        title: title || file.name,
-        category: category,
-        filename: file.name,
-        size_kb: Math.max(1, Math.round(file.size / 1024)),
-        downloads: 0,
-        has_jad: isJar,
-        midlet_name: title || file.name.replace(/\.jar$/i, ""),
-        midlet_vendor: "SamsungFunClub",
-        midlet_version: "1.0",
-        desc: desc || "Загружено в Samsung Fun Club",
-        data_b64: b64
-      };
-      state.files.unshift(newItem);
-      saveLocalState();
-      await pushToCloud();
-      switchTab("catalog");
-    };
-    reader.readAsDataURL(file);
-  }
-
-  // Экспорт готового файла db.js для заливки на GitHub Pages
-  function exportDbJs() {
-    const cid = getCloudId();
-    const exportObj = {
-      CLOUD_BIN_ID: cid,
-      files: state.files,
-      chat: state.chat
-    };
-    const content = "// База данных Samsung Fun Club (обновлена автоматически)\nwindow.FUNCLUB_DB = " + JSON.stringify(exportObj, null, 2) + ";\n";
-    const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "db.js";
-    a.click();
-  }
-
-  function render() {
-    const app = document.getElementById("app");
-    if (currentTab === "catalog") {
-      const filtered = currentCat === "ALL" ? state.files : state.files.filter(f => f.category === currentCat);
-      let html = `
-        <div class="status-line">База: ${esc(syncStatus)}</div>
-        <div class="box" style="text-align:center;">
-          <a href="#" onclick="filterCat('ALL');return false;" style="font-weight:${currentCat==='ALL'?'bold':'normal'}">Все</a> |
-          <a href="#" onclick="filterCat('GAME');return false;" style="font-weight:${currentCat==='GAME'?'bold':'normal'}">Игры</a> |
-          <a href="#" onclick="filterCat('APP');return false;" style="font-weight:${currentCat==='APP'?'bold':'normal'}">Проги</a> |
-          <a href="#" onclick="filterCat('THEME');return false;" style="font-weight:${currentCat==='THEME'?'bold':'normal'}">Темы</a> |
-          <a href="#" onclick="filterCat('SOUND');return false;" style="font-weight:${currentCat==='SOUND'?'bold':'normal'}">Звуки</a>
-        </div>
-      `;
-      if (filtered.length === 0) {
-        html += '<div class="box">В этой категории пока пусто.</div>';
-      } else {
-        filtered.forEach(item => {
-          const icon = ICONS[item.category] || ICONS.GAME;
-          const jadBtn = item.has_jad ? `<button class="btn btn-jad" onclick="downloadJad(${item.id})">.JAD</button> ` : "";
-          html += `
-            <div class="box">
-              <div class="item-row">
-                <div class="item-icon">${icon}</div>
-                <div class="item-body">
-                  <span class="badge b-${esc(item.category)}">${esc(item.category)}</span>
-                  <b>${esc(item.title)}</b><br/>
-                  <span style="color:#446688;font-size:11px;">${esc(item.desc)}</span><br/>
-                  <span style="font-size:10px;color:#555;">Файл: ${esc(item.filename)} (${item.size_kb} КБ) • Скачано: ${item.downloads}</span><br/>
-                  ${jadBtn}<button class="btn" onclick="downloadFile(${item.id})">Скачать</button>
-                </div>
-              </div>
-            </div>
-          `;
-        });
-      }
-      app.innerHTML = html;
-    } else if (currentTab === "chat") {
-      let html = `
-        <div class="status-line">${esc(syncStatus)}</div>
-        <div class="box">
-          <form onsubmit="sendChat(event)">
-            Ник (необязательно):
-            <input type="text" id="chat-nick" maxlength="18" placeholder="Аноним_E2222" />
-            Сообщение в общий чат:
-            <input type="text" id="chat-msg" maxlength="180" placeholder="Напиши сообщение..." />
-            <button type="submit" class="btn btn-jad" style="width:100%;">Отправить в общий чат</button>
-          </form>
-          <div style="text-align:right;margin-top:4px;">
-            <a href="#" onclick="syncFromCloud();return false;" style="font-size:11px;">[Обновить чат]</a>
-          </div>
-        </div>
-        <div class="box">
-      `;
-      if (state.chat.length === 0) {
-        html += "Сообщений пока нет.";
-      } else {
-        state.chat.forEach(m => {
-          html += `
-            <div class="chat-msg">
-              <span class="time">[${esc(m.time)}]</span>
-              <span class="nick">${esc(m.nick)}:</span>
-              <span>${esc(m.msg)}</span>
-            </div>
-          `;
-        });
-      }
-      html += "</div>";
-      app.innerHTML = html;
-    } else if (currentTab === "upload") {
-      const cid = getCloudId();
-      app.innerHTML = `
-        <div class="box">
-          <b>Добавить файл в базу сайта</b><br/><br/>
-          <form onsubmit="handleUpload(event)">
-            Название игры / темы:
-            <input type="text" id="up-title" placeholder="Comcraft 3D / Тема XP" required />
-            Категория:
-            <select id="up-cat">
-              <option value="GAME">Игра (.jar)</option>
-              <option value="APP">Программа (.jar)</option>
-              <option value="THEME">Тема (.smt)</option>
-              <option value="SOUND">Мелодия (.wav/.mp3/.mid)</option>
-            </select>
-            Краткое описание:
-            <input type="text" id="up-desc" placeholder="Идет без тормозов на 220x176" />
-            Выбери файл (до 1.5 МБ):
-            <input type="file" id="up-file" required />
-            Пароль админа:
-            <input type="password" id="up-pass" placeholder="2222" required />
-            <button type="submit" class="btn" style="width:100%;">Сохранить в базу</button>
-          </form>
-        </div>
-        <div class="box">
-          <b>Экспорт базы в файл db.js (для GitHub Pages)</b><br/>
-          <span style="font-size:11px;color:#446688;">После добавления файлов или сообщений нажми кнопку ниже, чтобы скачать обновленный <b>db.js</b> и залить его на GitHub:</span><br/>
-          <button class="btn btn-warn" style="width:100%;" onclick="exportDbJs()">Скачать обновленный db.js</button>
-          <div style="margin-top:6px;font-size:10px;color:#333;">
-            ID облачной базы: <b>${cid ? esc(cid) : "создастся при первом сообщении/файле"}</b>
-          </div>
-        </div>
-      `;
-    }
-  }
-
-  loadInitialState();
-  switchTab("catalog");
-  syncFromCloud();
+Используйте код с осторожностью.
+if (tab === "catalog") loadFiles();
+if (tab === "chat") loadChat();
+}
+function setFilter(cat) {
+currentFilter = cat;
+renderFiles();
+}
+async function loadFiles() {
+const statusEl = document.getElementById("db-status");
+try {
+const res = await fetch(${SUPABASE_URL}/rest/v1/files?select=*&order=id.desc, { headers });
+if (!res.ok) throw new Error("HTTP " + res.status);
+allFiles = await res.json();
+statusEl.textContent = "PostgreSQL (24/7)";
+statusEl.style.color = "#008833";
+renderFiles();
+} catch (e) {
+statusEl.textContent = "ошибка сети";
+statusEl.style.color = "#cc0000";
+document.getElementById("files-container").innerHTML = "Не удалось загрузить каталог: " + esc(e.message);
+}
+}
+function renderFiles() {
+const container = document.getElementById("files-container");
+const list = currentFilter === "ALL" ? allFiles : allFiles.filter(f => f.category === currentFilter);
+if (!list.length) {
+container.innerHTML = 'Пока пусто. Нажми Загрузить сверху и добавь первую игру или тему!';
+return;
+}
+container.innerHTML = list.map(f => {
+const isJar = f.filename.toLowerCase().endsWith(".jar");
+const jadBtn = isJar
+? <button class="btn btn-jad" onclick="downloadJad(${f.id})">.JAD</button>
+: "";
+return <div class="card"> <div class="cat-icon ic-${esc(f.category)}">${esc(f.category)}</div> <div class="card-body"> <div class="card-title">${esc(f.title)}</div> <div class="card-desc">${esc(f.description || "")}</div> <div class="card-meta">Файл: ${esc(f.filename)} (${f.size_kb} КБ) • Скачано: ${f.downloads}</div> ${jadBtn} <button class="btn btn-dl" onclick="downloadRealFile(${f.id})">Скачать</button> </div> </div>;
+}).join("");
+}
+async function downloadRealFile(id) {
+const item = allFiles.find(x => x.id === id);
+if (!item) return;
+fetch(${SUPABASE_URL}/rest/v1/files?id=eq.${id}, {
+method: "PATCH",
+headers,
+body: JSON.stringify({ downloads: (item.downloads || 0) + 1 })
+}).then(() => loadFiles());
+window.open(item.file_url, "_blank");
+}
+function downloadJad(id) {
+const item = allFiles.find(x => x.id === id);
+if (!item) return;
+const appName = item.title.replace(/[^\w\s.-]/g, "").trim() || "JavaApp";
+const jadContent = [
+MIDlet-1: ${appName}, , Main,
+MIDlet-Jar-Size: ${item.size_kb * 1024},
+MIDlet-Jar-URL: ${item.file_url},
+MIDlet-Name: ${appName},
+MIDlet-Vendor: SamsungFunClub,
+MIDlet-Version: 1.0,
+MicroEdition-Configuration: CLDC-1.1,
+MicroEdition-Profile: MIDP-2.0,
+MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write
+].join("\r\n");
+const blob = new Blob([jadContent], { type: "text/vnd.sun.j2me.app-descriptor;charset=utf-8" });
+const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = item.filename.replace(/.jar$/i, ".jad");
+a.click();
+}
+async function loadChat() {
+const box = document.getElementById("chat-container");
+try {
+const res = await fetch(${SUPABASE_URL}/rest/v1/chat?select=*&order=id.desc&limit=30, { headers });
+if (!res.ok) throw new Error("HTTP " + res.status);
+const msgs = await res.json();
+if (!msgs.length) {
+box.innerHTML = "Сообщений пока нет. Напиши первым!";
+return;
+}
+box.innerHTML = msgs.map(m => {
+const d = new Date(m.created_at);
+const timeStr = isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+return <div class="chat-item"> <span class="c-time">[${timeStr}]</span> <span class="c-nick">${esc(m.nick)}:</span> ${esc(m.msg)} </div>;
+}).join("");
+} catch (e) {
+box.innerHTML = "Ошибка загрузки чата: " + esc(e.message);
+}
+}
+async function sendChat() {
+const nickInput = document.getElementById("chat-nick");
+const msgInput = document.getElementById("chat-msg");
+const nick = nickInput.value.trim() || "Аноним_E2222";
+const msg = msgInput.value.trim();
+if (!msg) return;
+msgInput.value = "";
+try {
+const res = await fetch(${SUPABASE_URL}/rest/v1/chat, {
+method: "POST",
+headers,
+body: JSON.stringify({ nick: nick.slice(0, 18), msg: msg.slice(0, 180) })
+});
+if (!res.ok) throw new Error("Ошибка отправки " + res.status);
+loadChat();
+} catch (e) {
+alert("Не удалось отправить сообщение: " + e.message);
+}
+}
+async function uploadFile() {
+const title = document.getElementById("up-title").value.trim();
+const category = document.getElementById("up-cat").value;
+const description = document.getElementById("up-desc").value.trim();
+const fileInput = document.getElementById("up-file");
+const pass = document.getElementById("up-pass").value;
+const statusEl = document.getElementById("up-status");
+const btn = document.getElementById("up-btn");
+if (pass !== ADMIN_PASS) {
+statusEl.style.color = "#cc0000";
+statusEl.textContent = "Неверный пароль админа (по умолчанию 2222)!";
+return;
+}
+if (!fileInput.files.length) {
+statusEl.style.color = "#cc0000";
+statusEl.textContent = "Сначала выбери файл с компьютера или телефона!";
+return;
+}
+const file = fileInput.files[0];
+const safeName = ${Date.now()}_${file.name.replace(/[^A-Za-z0-9._-]/g, "_")};
+const sizeKb = Math.max(1, Math.round(file.size / 1024));
+btn.disabled = true;
+statusEl.style.color = "#0055aa";
+statusEl.textContent = "Загружаем файл в облако Supabase Storage...";
+try {
+// 1. Загружаем сам файл в публичный бакет funclub_files
+const uploadRes = await fetch(${SUPABASE_URL}/storage/v1/object/funclub_files/${safeName}, {
+method: "POST",
+headers: {
+"apikey": SUPABASE_KEY,
+"Authorization": "Bearer " + SUPABASE_KEY,
+"Content-Type": file.type || "application/octet-stream"
+},
+body: file
+});
+if (!uploadRes.ok) throw new Error("Storage error " + uploadRes.status);
+const publicUrl = ${SUPABASE_URL}/storage/v1/object/public/funclub_files/${safeName};
+// 2. Записываем карточку файла в таблицу PostgreSQL
+const dbRes = await fetch(${SUPABASE_URL}/rest/v1/files, {
+method: "POST",
+headers,
+body: JSON.stringify({
+title: title || file.name,
+category,
+description,
+filename: file.name,
+file_url: publicUrl,
+size_kb: sizeKb,
+downloads: 0
+})
+});
+if (!dbRes.ok) throw new Error("DB error " + dbRes.status);
+statusEl.style.color = "#008833";
+statusEl.textContent = "Готово! Файл добавлен в базу 24/7!";
+document.getElementById("up-title").value = "";
+document.getElementById("up-desc").value = "";
+fileInput.value = "";
+setTimeout(() => switchTab("catalog"), 800);
+} catch (e) {
+statusEl.style.color = "#cc0000";
+statusEl.textContent = "Ошибка загрузки: " + e.message;
+} finally {
+btn.disabled = false;
+}
+}
+// Авто-обновление чата каждые 10 секунд, если открыта вкладка чата
+setInterval(() => {
+if (!document.getElementById("view-chat").classList.contains("hidden")) {
+loadChat();
+}
+}, 10000);
+// Старт при открытии страницы
+loadFiles();
 </script>
 </body>
 </html>
+
+
